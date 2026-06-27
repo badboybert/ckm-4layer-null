@@ -1,0 +1,8 @@
+# Python dependencies for the table/SI/analysis scripts (Python >= 3.10)
+pandas
+numpy
+scipy
+statsmodels
+openpyxl
+python-docx
+# Exact versions used for the manuscript are recorded in supplementary_tables/S9_software_versions.tsv

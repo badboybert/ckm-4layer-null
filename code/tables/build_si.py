@@ -1,0 +1,69 @@
+#!/usr/bin/env python
+"""Assemble the Supplementary Information document for the 4-layer-null manuscript:
+Supplementary Tables S1-S10 (captions + embedded small tables / pointers for large ones),
+Supplementary Figure legends S1-S4, and figure alt text. Writes SUPPLEMENTARY_INFORMATION.md."""
+import os, pandas as pd
+H = os.path.dirname(os.path.abspath(__file__)); SUPP = os.path.join(H, "supp")
+
+# (file, caption, embed?) — embed small tables inline; large ones are pointers.
+TABLES = [
+ ("S1_feature_flow.tsv", "**Supplementary Table S1. Feature flow per layer.** Number of measured features that were cis-instrumented, genetically nominated, and entered the non-nominated comparison group, for each molecular layer.", True),
+ ("S2_nominated_features.tsv", "**Supplementary Table S2. Genetically nominated features (all four layers).** One row per nominated feature with stable identifier (UniProt / Ensembl gene / CpG / HMDB), the CKM outcome(s) it was nominated for, the nomination tier, and instrument details where available (n=1,875: proteome 84, transcriptome 81, methylome 1,395, metabolome 315). The transcriptome set uses cis-MR p<0.05 and colocalization (the source is_causal field is unpopulated and was not used). Methylome instrument counts/F and transcriptome MR outcomes are not available at feature level on disk (NA). Provided as a machine-readable file.", False),
+ ("S3_per_outcome_counts.tsv", "**Supplementary Table S3. Per-outcome nomination counts (eGFR dominance).** Number of features nominated for each CKM outcome, illustrating that estimated glomerular filtration rate (the only quantitative trait, best-powered GWAS) dominates the nominated set.", True),
+ ("S4_instrument_diagnostics.tsv", "**Supplementary Table S4. Instrument diagnostics.** Median cis-instrument F-statistic, percentage with F>10, and percentage of multi-signal loci, per layer.", True),
+ ("S5a_estimand_ancestry.tsv", "**Supplementary Table S5a. Intervention estimand and ancestry per response cohort.**", True),
+ ("S5b_source_overlap.tsv", "**Supplementary Table S5b. Source-overlap and ancestry audit.** QTL and outcome-GWAS sources, ancestry, and overlap with the response cohorts (overlap is minimal and, where present, biases two-sample MR toward observational association, making a null conservative).", True),
+ ("S6a_methylome_variance_balance.tsv", "**Supplementary Table S6a. Methylome baseline-variance balance and matched effect size.** Per dataset and nomination tier: paired n, raw and variance-matched permutation P, baseline-SD of nominated vs comparison CpGs and its Mann-Whitney P, OLS-adjusted P, and the matched Cliff's delta with 95% CI.", True),
+ ("S6b_proteome_instrument_balance.tsv", "**Supplementary Table S6b. Proteome instrument-strength balance.** Per-instrument cis-F for nominated (n=90) vs comparison (n=1,595) proteins, with summary balance statistics (standardized mean difference of raw and log F; Kolmogorov-Smirnov D and P) and UniProt/gene identifiers. Provided as a machine-readable file.", False),
+ ("S7_directional.tsv", "**Supplementary Table S7. Restorative-direction (directional) results.** Per stratum: nominated restorative count/total and percentage, comparison percentage, odds ratio with 95% CI, exact binomial P vs 0.5, within-family Benjamini-Hochberg q (computed across these 15 directional strata; distinct from the manuscript multiplicity-table family-B definition), and Fisher P. Includes the EMPEROR (SGLT2i) and HERITAGE (exercise) strata.", True),
+ ("S8a_crossplatform_proteins.tsv", "**Supplementary Table S8a. Cross-platform nominated proteins.** Proteins nominated on both Olink/UKB-PPP and SomaScan/deCODE, and whether each responded preferentially.", True),
+ ("S8b_node_bridge_matrix.tsv", "**Supplementary Table S8b. Cross-layer node-bridge matrix.** Full member-gene lists (no ellipsis) for every pairwise, three-way and four-way overlap among the 74 multi-layer reversal-tested causal nodes (HGNC symbols). See header notes for the universe definition and its relationship to the broader inline computation.", True),
+ ("S9_software_versions.tsv", "**Supplementary Table S9. Software, package versions, random seeds, and code/data availability.**", True),
+ ("S10a_cellcomp_contrast.tsv", "**Supplementary Table S10a. Cell-composition sensitivity of the methylome contrast.** Variance-matched permutation P for nominated vs comparison CpGs, before (matchP_unadj) and after (matchP_celladj) adjusting each CpG's within-person change for the within-person change in EpiDISH-estimated blood cell-type proportions, for the three blood cohorts under both the eGFR-inclusive and leave-eGFR-out nominated sets, with within-config Benjamini-Hochberg q. No tier survives FDR in either configuration. (For DIRECT-PLUS and Leipzig the recomputed unadjusted values equal the deposited reversal tables exactly; for DRIFT2 they differ slightly owing to QC/pairing but are likewise non-significant.)", True),
+ ("S10b_cellcomp_fractions.tsv", "**Supplementary Table S10b. Mean within-person change in estimated blood cell-type fractions** (post - pre) per cohort, from EpiDISH reference-based deconvolution.", True),
+]
+
+SUPP_FIGS = """## Supplementary Figure legends
+
+**Supplementary Figure S1. Random-effects subgroup synthesis.** Pooled Cliff's delta overall and by molecular layer, all within the small-effect reference region (+/-0.10).
+
+**Supplementary Figure S2. Cross-layer node concordance.** 45/84 (54%) of layer-pairs concordant in restorative direction, indistinguishable from the within-node permutation expectation and underpowered; hypothesis-generating only.
+
+**Supplementary Figure S3. eGFR-set dominance.** Nominated-set size versus outcome-GWAS power (Spearman rho = 0.86), motivating the pre-specified leave-eGFR-out primary analysis. (The dual-null summary and intervention-class subgroup analysis are now main Figure 2c and 2b; the nomination-stringency robustness sweep is main Figure 5a.)
+
+**Supplementary Figure S4. Exploratory directional analysis.** Restorative-direction forest (per-layer and pooled odds ratios; all CIs cross 1) with the nominated-only margin-preserving permutation results; inconclusive."""
+
+ALT_TEXT = """## Figure alt text (accessibility)
+
+- **Figure 1.** Four-stage study-design schematic (molecular layers -> genetic nomination -> nominated vs comparison groups -> molecular response), a log-scale feature-flow chart per layer, and a calibration panel showing canonical causal proteins recovered.
+- **Figure 2.** Four panels: (a) forest of Cliff's delta (nominated vs comparison response magnitude) with 95% CIs for all 13 analyses, coloured by layer, against a +/-0.10 reference band, pooled estimate near zero; (b) pooled delta per intervention class (single-analysis classes shown as points, not pooled); (c) magnitude-by-direction scatter clustering at the null origin; (d) label-permutation null distributions for representative proteome/transcriptome/metabolome cells with the observed delta within the null.
+- **Figure 3.** Violin-and-box plots of per-feature response magnitude for nominated vs comparison features, one representative dataset per layer; distributions overlap.
+- **Figure 4.** Five-panel methylome confound analysis: (a) baseline-SD density (nominated lower-variance) in two cohorts; (b) permutation P rising from raw to adjusted; (c) island/promoter enrichment odds ratios; (d) variance-matched permutation P across cohorts x tiers, all non-significant; (e) leave-eGFR-out permutation P before vs after blood cell-composition adjustment, showing the single-cohort (DIRECT-PLUS) signal rising above 0.05 after adjustment.
+- **Figure 5.** Robustness panels: permutation P across nomination-stringency tiers; cis-instrument F distributions; baseline instrument-strength balance; metabolite gene-clustering effect on intervals.
+- **Supplementary Figures S1-S4.** As described in the legends above."""
+
+def md_table(df, maxrows=40):
+    df = df.head(maxrows)
+    h = "| " + " | ".join(str(c) for c in df.columns) + " |"
+    sep = "|" + "|".join(["---"] * len(df.columns)) + "|"
+    rows = ["| " + " | ".join("" if pd.isna(v) else str(v) for v in r) + " |" for r in df.itertuples(index=False)]
+    return "\n".join([h, sep] + rows)
+
+out = ["# Supplementary Information",
+       "",
+       "Genetic nomination for cardiovascular-kidney-metabolic disease is not consistently associated with greater molecular response to heterogeneous weight-loss interventions.",
+       "",
+       "## Supplementary Tables", ""]
+for fn, cap, embed in TABLES:
+    fp = os.path.join(SUPP, fn)
+    out.append(cap)
+    if embed and os.path.exists(fp):
+        df = pd.read_csv(fp, sep="\t", comment="#" if fn.startswith("S8b") else None)
+        out.append("")
+        out.append(md_table(df))
+    elif not embed:
+        out.append(f"\n*(Machine-readable file: `supp/{fn}`.)*")
+    out.append("")
+out.append(SUPP_FIGS); out.append(""); out.append(ALT_TEXT); out.append("")
+open(os.path.join(H, "SUPPLEMENTARY_INFORMATION.md"), "w", encoding="utf-8").write("\n".join(out))
+print("wrote SUPPLEMENTARY_INFORMATION.md with", len(TABLES), "tables + supp-fig legends + alt text")

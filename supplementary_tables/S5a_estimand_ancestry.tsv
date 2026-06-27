@@ -1,0 +1,16 @@
+Cohort	Intervention (class)	Estimand	Ancestry
+DiRECT	Caloric restriction (diet)	Within-person Δ (RCT active arm)	European
+By-Band-Sleeve	Bariatric surgery	Within-person Δ	European
+STEP	Semaglutide (GLP-1RA)	Randomized treatment vs placebo	Multi-ancestry [confirm]
+EMPEROR	Empagliflozin (SGLT2i)	Randomized treatment vs placebo (heart failure)	European/Multi [confirm]
+HERITAGE	Exercise training	Within-person Δ	European/African-American [confirm]
+GSE83452	Diet + bariatric	Within-person Δ	European
+GSE84046	Energy restriction (high- vs normal-protein)	Randomized arms	European
+DIRECT-PLUS	Mediterranean diet	Within-person Δ (RCT arm)	European/Israeli
+PREDIMED	Mediterranean diet	Within-person Δ	European
+Leipzig	Bariatric surgery	Within-person Δ	European
+DRIFT2	Behavioral	Within-person Δ	European
+Benton	Roux-en-Y gastric bypass	Within-person Δ	European
+Bagheri / Tanriverdi	Sleeve + RYGB (bariatric)	Within-person Δ	European/Turkish [confirm]
+By-Band-Sleeve (Corbin)	Bariatric surgery	Within-person Δ	European
+DiRECT (Corbin)	Caloric restriction (diet)	Within-person Δ	European

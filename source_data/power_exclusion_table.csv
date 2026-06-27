@@ -1,0 +1,10 @@
+layer,test,tissue,n_nominated,cliffs_delta_ci,excludes
+methylation,DIRECT-PLUS (diet),blood,1531,"+0.033 [+0.001, +0.065]",|δ| > 0.07  (P(reverse-more) > 53%)
+methylation,PREDIMED (diet),blood,1639,"+0.002 [-0.029, +0.032]",|δ| > 0.03  (P(reverse-more) > 52%)
+methylation,Leipzig (bariatric),blood,1530,"-0.016 [-0.045, +0.016]",|δ| > 0.05  (P(reverse-more) > 52%)
+methylation,DRIFT2 (behavioral),blood,1503,"-0.008 [-0.039, +0.023]",|δ| > 0.04  (P(reverse-more) > 52%)
+methylation,Benton (RYGB),adipose,1518,"-0.017 [-0.049, +0.015]",|δ| > 0.05  (P(reverse-more) > 52%)
+proteome,Olink/BBS (bariatric),plasma,20,"+0.049 [-0.199, +0.293]",|δ| > 0.29  (P(reverse-more) > 65%)
+proteome,SomaScan/DiRECT (diet),plasma,85,"-0.004 [-0.114, +0.111]",|δ| > 0.11  (P(reverse-more) > 56%)
+proteome,Olink/EMPEROR (SGLT2i),plasma,183,"-0.042 [-0.135, +0.051]",|δ| > 0.14  (P(reverse-more) > 57%)
+transcriptome,liver (diet+bariatric),liver,25,"-0.053 [-0.264, +0.153]",|δ| > 0.26  (P(reverse-more) > 63%)

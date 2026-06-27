@@ -1,0 +1,75 @@
+gene	n_layers	layers	restorative_calls	all_agree	metabolite_revbeta	protein_revbeta	transcript_revbeta	methylation_revbeta	metabolite_restorative	protein_restorative	transcript_restorative	methylation_restorative
+ACP1	2	protein,methylation	1,0	0		+0.267		+0.000		1		0
+ALMS1	2	metabolite,methylation	1,1	1	+0.269			+0.003	1			1
+AOC1	2	metabolite,protein	1,1	1	+0.185	+0.127			1	1		
+APOA5	2	protein,methylation	1,0	0		+0.205		+0.001		1		0
+ARG1	2	metabolite,protein	0,1	0	+0.177	+0.204			0	1		
+ATXN2	2	metabolite,methylation	1,0	0	-0.438			+0.000	1			0
+B3GNT8	2	protein,methylation	0,1	0		-0.023		+0.001		0		1
+BLMH	2	metabolite,protein	1,1	1	+0.167	+0.020			1	1		
+CALCOCO2	2	protein,methylation	1,1	1		-0.160		-0.000		1		1
+CDK12	2	metabolite,methylation	0,0	1	+0.206			-0.000	0			0
+CDKN1A	2	protein,methylation	1,0	0		+0.205		+0.004		1		0
+CELSR2	2	transcript,methylation	0,1	0			+0.038	-0.002			0	1
+COMT	2	metabolite,protein	0,0	1	-0.344	-0.581			0	0		
+CRAT	2	metabolite,protein	1,1	1	-0.128	+0.286			1	1		
+CTSS	2	protein,methylation	0,0	1		+0.169		-0.001		0		0
+CWF19L1	2	transcript,methylation	0,1	0			-0.052	+0.000			0	1
+CWH43	2	transcript,methylation	0,1	0			-0.004	+0.004			0	1
+DNA2	2	transcript,methylation	1,0	0			+0.145	-0.000			1	0
+DNAJC16	2	metabolite,methylation	1,1	1	-0.281			-0.000	1			1
+DPEP1	3	metabolite,protein,methylation	0,1,0	0	+0.206	-0.126		-0.003	0	1		0
+ECM1	2	protein,methylation	1,1	1		-0.020		-0.001		1		1
+FGFR4	2	protein,methylation	0,1	0		+0.060		-0.002		0		1
+FN1	2	protein,methylation	0,1	0		-0.157		+0.001		0		1
+FOXO3	2	protein,methylation	1,1	1		+0.251		+0.000		1		1
+FURIN	2	protein,methylation	1,1	1		-0.096		+0.011		1		1
+GATM	3	metabolite,protein,methylation	1,1,0	0	-0.186	+0.083		+0.002	1	1		0
+GCKR	3	metabolite,protein,methylation	1,1,0	0	-0.398	-0.363		+0.004	1	1		0
+GSTA2	2	metabolite,methylation	0,0	1	+0.197			-0.002	0			0
+IGF2R	2	metabolite,methylation	1,1	1	-0.281			+0.002	1			1
+IL6R	2	protein,methylation	1,1	1		+0.017		+0.007		1		1
+INHBC	2	protein,methylation	1,1	1		-0.135		+0.001		1		1
+ITIH1	2	protein,methylation	0,1	0		+0.256		-0.004		0		1
+ITIH4	2	protein,methylation	0,1	0		-0.212		+0.001		0		1
+ITPKA	2	protein,methylation	0,1	0		+0.225		-0.002		0		1
+IVD	2	metabolite,protein	1,1	1	-0.324	+0.359			1	1		
+KDM5A	2	metabolite,methylation	0,1	0	+0.489			-0.000	0			1
+LAMA5	2	transcript,methylation	0,0	1			-0.042	-0.000			0	0
+LRRC37A2	2	protein,transcript	1,0	0		-0.135	+0.058			1	0	
+MAN2C1	2	transcript,methylation	0,1	0			+0.102	-0.000			0	1
+MMP12	2	protein,methylation	0,0	1		-0.079		-0.004		0		0
+NAGLU	2	protein,methylation	0,0	1		+0.201		+0.006		0		0
+NAT2	2	metabolite,methylation	1,0	0	+0.197			-0.002	1			0
+NFATC1	3	protein,transcript,methylation	1,1,0	0		-0.152	-0.015	+0.001		1	1	0
+NMB	2	protein,transcript	0,0	1		+0.240	+0.031			0	0	
+NOTCH2	2	protein,methylation	0,0	1		-0.118		+0.001		0		0
+NT5C3A	2	metabolite,protein	0,0	1	+0.211	+0.517			0	0		
+PCSK9	2	protein,methylation	1,1	1		-0.119		-0.004		1		1
+PDCD5	2	protein,transcript	0,0	1		+0.512	+0.016			0	0	
+PDE5A	2	protein,methylation	1,1	1		+0.385		-0.002		1		1
+PEMT	2	metabolite,methylation	0,1	0	-0.222			+0.004	0			1
+PGAP3	2	transcript,methylation	0,1	0			-0.095	-0.000			0	1
+PPDPF	2	metabolite,transcript	0,0	1	+0.489		-0.128		0		0	
+PSRC1	2	transcript,methylation	0,1	0			+0.058	-0.001			0	1
+QSOX2	2	protein,methylation	0,0	1		+0.092		+0.000		0		0
+RNF43	2	protein,methylation	1,1	1		+0.257		-0.000		1		1
+SEMA5A	2	protein,methylation	0,1	0		-0.004		+0.001		0		1
+SHROOM3	2	transcript,methylation	1,1	1			+0.196	-0.005			1	1
+SLC17A1	2	metabolite,transcript	1,1	1	-0.108		+0.203		1		1	
+SLC22A2	2	metabolite,methylation	1,0	0	-0.108			+0.004	1			0
+SLC22A3	2	transcript,methylation	0,1	0			-0.059	+0.001			0	1
+SLC2A4RG	2	transcript,methylation	0,0	1			+0.165	+0.001			0	0
+SLC47A1	2	metabolite,methylation	1,1	1	+0.109			+0.006	1			1
+SLC7A9	2	metabolite,methylation	0,0	1	+0.206			-0.000	0			0
+SNUPN	2	protein,methylation	0,0	1		+0.229		+0.002		0		0
+SORT1	3	protein,transcript,methylation	0,1,0	0		-0.014	-0.203	+0.008		0	1	0
+STAT3	2	protein,methylation	1,0	0		+0.336		-0.000		1		0
+SYPL2	2	transcript,methylation	1,0	0			-0.012	+0.006			1	0
+TCEA2	2	protein,methylation	1,0	0		+0.017		+0.001		1		0
+TFDP2	2	transcript,methylation	1,1	1			+0.104	-0.000			1	1
+TGFB1	2	protein,methylation	0,0	1		+0.060		+0.000		0		0
+TIMP2	2	protein,methylation	0,0	1		+0.422		-0.000		0		0
+TMEM60	2	transcript,methylation	0,0	1			-0.046	+0.000			0	0
+VAMP8	2	protein,methylation	0,0	1		-0.164		+0.000		0		0
+ZNF436	2	transcript,methylation	1,0	0			+0.107	+0.003			1	0
