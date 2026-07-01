@@ -1,5 +1,5 @@
 display_item	panel	source_file	generating_script	package_path	notes
-Figure 1	a (schematic)	(none)	Figure_1a_schematic.svg	03_main_figures/Figure_1a_schematic.svg	Conceptual schematic; no underlying data table.
+Figure 1	a (schematic)	(none)	Figure_1a_schematic.png	03_main_figures/Figure_1a_schematic.png	Adopted enhanced study-design schematic (raster; embedded panel == this standalone). No underlying data table.
 Figure 1	b (feature flow)	flow.tsv	figCDEF_data.py	06_source_data/flow.tsv	Per-layer measured/instrumented/nominated/comparison counts.
 Figure 1	c (calibration)	calibration.tsv	figCDEF_data.py	06_source_data/calibration.tsv	Canonical positive-control recovery (PCSK9/APOB/IL6R/GCKR).
 Figure 2	a (forest)	magnitude_effects.csv	figCDEF_data.py	06_source_data/magnitude_effects.csv	Cliff's delta + bootstrap CI for the 13 magnitude analyses (forest + pooled RE diamond).
@@ -22,9 +22,9 @@ Supplementary Figure S4	all (directional forest)	methylation_restorative_or.tsv;
 Table 1	full	table1.tsv	build_tables.py	04_main_tables/table1.tsv	Cohort/intervention/estimand/ancestry inventory.
 Table 2	full	table2.tsv	build_tables.py	04_main_tables/table2.tsv	Per-analysis magnitude verdict, n nominated/comparison, permutation P.
 Supplementary Table S1	full	S1_feature_flow.tsv	build_supp_tables.py	05_supplementary/tables/S1_feature_flow.tsv	Feature flow per layer (derived from flow.tsv).
-Supplementary Table S2	full	S2_nominated_features.tsv	build_supp_tables.py	05_supplementary/tables/S2_nominated_features.tsv	Genetically nominated features (proteome + metabolome).
+Supplementary Table S2	full	S2_nominated_features.tsv	build_supp_tables.py	05_supplementary/tables/S2_nominated_features.tsv	Genetically nominated features (all four layers; deduplicated master list with stable IDs).
 Supplementary Table S3	full	S3_per_outcome_counts.tsv	build_supp_tables.py	05_supplementary/tables/S3_per_outcome_counts.tsv	Per-outcome nomination counts (eGFR dominance).
-Supplementary Table S4	full	S4_instrument_diagnostics.tsv	build_supp_tables.py	05_supplementary/tables/S4_instrument_diagnostics.tsv	Instrument diagnostics (median F, %F>10, %multi-signal).
+Supplementary Table S4	full	S4_instrument_diagnostics.tsv	build_supp_tables.py	05_supplementary/tables/S4_instrument_diagnostics.tsv	Instrument diagnostics (median F, %F>10, %multi-signal) for proteome and metabolome; transcriptome/methylome feature-level F not available (NA).
 Supplementary Table S5	a + b	S5a_estimand_ancestry.tsv; S5b_source_overlap.tsv	build_supp_tables.py	05_supplementary/tables/S5a_estimand_ancestry.tsv; 05_supplementary/tables/S5b_source_overlap.tsv	Intervention estimand + ancestry; source-overlap audit.
 Supplementary Table S6	a + b	S6a_methylome_variance_balance.tsv; S6b_proteome_instrument_balance.tsv	build_supp_tables.py	05_supplementary/tables/S6a_methylome_variance_balance.tsv; 05_supplementary/tables/S6b_proteome_instrument_balance.tsv	Baseline-property balance (methylome variance + proteome instrument F).
 Supplementary Table S7	full	S7_directional.tsv	build_supp_tables.py	05_supplementary/tables/S7_directional.tsv	Restorative-direction results; test_type column added (two-group OR vs one-group vs 0.5).

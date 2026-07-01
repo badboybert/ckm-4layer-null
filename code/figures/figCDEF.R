@@ -56,12 +56,10 @@ E <- ggplot(ms, aes(pooled, group)) +
   geom_text(aes(label=sprintf("%+.3f", pooled)), hjust=0.5, vjust=-1.1, size=2.7, colour="grey25") +
   scale_size_manual(values=c(Overall=3.6, sub=2.4), guide="none") +
   scale_x_continuous(limits=c(-0.2,0.2)) +
-  labs(title="No layer subgroup departs from the null (random-effects pooled δ)",
-       subtitle="Grey band = small-effect reference band (±0.10, descriptive)",
-       x="pooled Cliff's δ (nominated vs comparison)", y=NULL) +
+  labs(x="pooled Cliff's δ (nominated vs comparison)", y=NULL) +
   theme_publication_ckm(legend_position="none") + BUMP
 ggsave(file.path(OUT,"FigE_moderators.pdf"), E, width=150, height=80, units="mm", device=cairo_pdf)
-ggsave(file.path(OUT,"FigE_moderators.png"), E, width=150, height=80, units="mm", dpi=300)
+ggsave(file.path(OUT,"FigE_moderators.png"), E, width=150, height=80, units="mm", dpi=300, bg="white")
 
 ## ---- F: equivalence forest (13 cells + pooled diamond) ----
 mag <- read.csv(file.path(H,"source_data/magnitude_effects.csv"))

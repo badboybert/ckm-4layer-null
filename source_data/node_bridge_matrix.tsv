@@ -1,27 +1,12 @@
-# Supplementary Table S8b. Cross-layer node-bridge matrix. Full member-gene lists (no ellipsis) for every
-# pairwise, three-way and four-way overlap among the 74 multi-layer reversal-tested genetically-nominated
-# nodes (HGNC symbols; nominated for any non-eGFR CKM outcome). 'NA' = no shared genes.
 layer_pair	n_overlap	genes
-
 proteome∩transcriptome	5	LRRC37A2,NFATC1,NMB,PDCD5,SORT1
-
 methylation∩transcriptome	17	CELSR2,CWF19L1,CWH43,DNA2,LAMA5,MAN2C1,NFATC1,PGAP3,PSRC1,SHROOM3,SLC22A3,SLC2A4RG,SORT1,SYPL2,TFDP2,TMEM60,ZNF436
-
 methylation∩proteome	35	ACP1,APOA5,B3GNT8,CALCOCO2,CDKN1A,CTSS,DPEP1,ECM1,FGFR4,FN1,FOXO3,FURIN,GATM,GCKR,IL6R,INHBC,ITIH1,ITIH4,ITPKA,MMP12,NAGLU,NFATC1,NOTCH2,PCSK9,PDE5A,QSOX2,RNF43,SEMA5A,SNUPN,SORT1,STAT3,TCEA2,TGFB1,TIMP2,VAMP8
-
 metabolite∩methylation	15	ALMS1,ATXN2,CDK12,DNAJC16,DPEP1,GATM,GCKR,GSTA2,IGF2R,KDM5A,NAT2,PEMT,SLC22A2,SLC47A1,SLC7A9
-
 metabolite∩proteome	10	AOC1,ARG1,BLMH,COMT,CRAT,DPEP1,GATM,GCKR,IVD,NT5C3A
-
 metabolite∩transcriptome	2	PPDPF,SLC17A1
-
 3way:proteome∩transcriptome∩methylation	2	NFATC1,SORT1
-
 3way:metabolite∩proteome∩methylation	3	DPEP1,GATM,GCKR
-
 3way:metabolite∩transcriptome∩methylation	0	NA
-
 3way:metabolite∩proteome∩transcriptome	0	NA
-
 4way:all	0	NA
-

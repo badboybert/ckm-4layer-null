@@ -1,16 +1,16 @@
-Layer / platform	Cohort	Intervention (class)	Tissue	N paired	Estimand	Achieved weight loss	Ancestry
+Layer / platform	Cohort	Intervention (class)	Tissue	N paired	Estimand	Achieved weight/anthropometric change	Ancestry
 Proteome / SomaScan	DiRECT	Caloric restriction (diet)	Plasma	146 (intervention arm; 292 total)	Within-person Δ (RCT active arm)	−10.0 kg (SD 8.0); BMI −3.50 kg/m²	~98% White (overall ITT)
-Proteome / Olink	By-Band-Sleeve	Bariatric surgery	Serum	118	Within-person Δ	~BMI −10 kg/m² expected	White (British/Irish) 93%, Other 7%
+Proteome / Olink	By-Band-Sleeve	Bariatric surgery	Plasma	118	Within-person Δ	~BMI −10 kg/m² expected	White (British/Irish) 93%, Other 7%
 Proteome / SomaScan	STEP	Semaglutide (GLP-1RA)	Serum	1,133 (STEP 1, post-QC)	Randomized treatment vs placebo	−14.9% vs −2.4% placebo (68 wk)	White 75.1%, Asian 12.4%, Black 5.0%, Other 7.6%
 Proteome / Olink	EMPEROR	Empagliflozin (SGLT2i)	Plasma	1,134 (pooled)	Randomized treatment vs placebo (heart failure)	~1.0–1.3 kg vs placebo	White ~85%
 Proteome	HERITAGE	Exercise training	Plasma	654	Within-person Δ	Small by design (no weight-loss target)	European ~65% (n=424), African ~35% (n=230)
-Transcriptome	GSE83452	Diet + bariatric	Liver	79 (38 diet + 41 bariatric)	Within-person Δ	Per-arm not stated; bariatric large	Not stated (Antwerp, BE) [confirm]
-Transcriptome	GSE84046	Energy restriction (high- vs normal-protein)	Subcut. adipose	22 (10 HP + 12 NP)	Randomized arms	−8.9 kg (HP) / −9.1 kg (NP), 12 wk	Not stated (Wageningen, NL) [confirm]
-Methylome / EPIC	DIRECT-PLUS	Mediterranean diet	Blood	256	Within-person Δ (RCT arm)	−3.9% Green-MED / −2.83% MED / −0.78% HDG, 18 mo	Not stated in methylation paper [confirm]; 228 M / 28 F
-Methylome	PREDIMED (Arpón subset)	Mediterranean diet	Blood	36	Within-person Δ	Not a weight-loss target [confirm]	Spanish (PREDIMED-Navarra, high-CV-risk)
-Methylome / EPIC	Leipzig	Bariatric surgery	Blood	9 discovery + 9 validation (n=18 derived) [confirm]	Within-person Δ	BMI −15.2 to −18.2 kg/m²; excess-BMI-loss ~56–64%	Not stated (Leipzig, DE) [confirm]
-Methylome / EPIC	DRIFT2	Behavioral	Blood	64 (GSE240184; paper analytic n=47) [confirm]	Within-person Δ	−5.8 ± 3.8 kg at 3 mo	White 89.8%, Black 6.8%, Asian 3.4%
-Methylome / 450K	Benton	Roux-en-Y gastric bypass	Subcut. adipose	15 (women)	Within-person Δ	123.9→76.2 kg (~−48 kg); BMI 47.6→29.3	Not stated (New Zealand) [confirm]
-Metabolome / Metabolon	Bagheri / Tanriverdi	Sleeve + RYGB (bariatric)	Plasma	104 baseline (98 at 3 mo, 78 at 12 mo); 77 SG + 27 RYGB	Within-person Δ	Baseline BMI 45.6; %TWL not stated [confirm]	White 82.7%, African American 9.6%, Hispanic 7.7%
+Transcriptome	GSE83452	Diet + bariatric	Liver	79 (38 diet + 41 bariatric)	Within-person Δ	Not reported per arm (gastric bypass substantial; lifestyle minimal; 1-yr)	Not reported (single-centre, Antwerp, Belgium)
+Transcriptome	GSE84046	Energy restriction (high- vs normal-protein)	Subcut. adipose	22 (10 HP + 12 NP)	Randomized arms	−8.9 kg (HP) / −9.1 kg (NP), 12 wk	Not reported (single-centre, Wageningen, Netherlands)
+Methylome / EPIC	DIRECT-PLUS	Mediterranean diet	Blood	256	Within-person Δ (RCT arm)	−3.9% Green-MED / −2.83% MED / −0.78% HDG, 18 mo	Not reported (single-centre, Israel); 228 M / 28 F
+Methylome	PREDIMED (Arpón subset)	Mediterranean diet	Blood	36	Within-person Δ	Not a weight-loss intervention (ad-libitum MedDiet; minimal/not reported)	Spanish (PREDIMED-Navarra, high-CV-risk)
+Methylome / EPIC	Leipzig	Bariatric surgery	Blood	18 (9 discovery + 9 validation)	Within-person Δ	BMI −15.2 (discovery) to −18.2 (validation) kg/m²; EBL 55.5–63.8%	Not reported (single-centre, Leipzig, Germany)
+Methylome / EPIC	DRIFT2	Behavioral	Blood	62 (GSE240184; analytic; GEO 64, paper 47)	Within-person Δ	−5.8 ± 3.8 kg at 3 mo	White 89.8%, Black 6.8%, Asian 3.4%
+Methylome / 450K	Benton	Roux-en-Y gastric bypass	Subcut. adipose	15 (women)	Within-person Δ	123.9→76.2 kg (~−48 kg); BMI 47.6→29.3	Not reported (single-centre, Wellington, New Zealand)
+Metabolome / Metabolon	Bagheri / Tanriverdi	Sleeve + RYGB (bariatric)	Plasma	104 baseline (98 at 3 mo, 78 at 12 mo); 77 SG + 27 RYGB	Within-person Δ	BMI 45.6→33.1 at 12 mo (ΔBMI −12.5; ≈27% reduction); ≈19% at 3 mo	White 82.7%, African American 9.6%, Hispanic 7.7%
 Metabolome / Metabolon	By-Band-Sleeve (Corbin)	Bariatric surgery	Serum	414 (paired metabolome; Smith)	Within-person Δ	130→103 kg (~−27 kg, ~−21%)	White 86%
 Metabolome / Metabolon	DiRECT (Corbin)	Caloric restriction (diet)	Serum	261 (117 intervention + 144 control)	Within-person Δ	−10.0 kg (SD 8.0) intervention	~98% White (overall ITT)

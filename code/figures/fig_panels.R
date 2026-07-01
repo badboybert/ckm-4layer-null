@@ -42,13 +42,11 @@ f5 <- ggplot(dir, aes(OR, lab, color = layer)) +
                      breaks = c("proteome","transcriptome","metabolite","methylation","pooled")) +
   scale_shape_manual(values = c(`FALSE` = 16, `TRUE` = 18), guide = "none") +
   scale_x_continuous(trans = "log", breaks = c(0.5,1,2,4), limits = c(0.42, 6.6)) +
-  labs(x = "Restorative OR (nominated moves toward health vs comparison)", y = NULL,
-       title = "Directional axis: an exploratory toward-health asymmetry (all CIs cross 1)",
-       subtitle = "Olink 2.4, SomaScan 1.5 (P≈0.07); nominated-only n.s. (binomial P 0.12, 0.23); not replicated; pooled n.s.") +
+  labs(x = "Restorative OR (nominated vs comparison)", y = NULL) +
   theme_publication_ckm(legend_position = "bottom") +
-  theme(legend.key.size = unit(8, "pt"), plot.subtitle = element_text(size = 7, color = "grey30"))
+  theme(legend.key.size = unit(8, "pt"))
 ggsave(file.path(OUT, "Fig5_directional_forest.pdf"), f5, width = 168, height = 100, units = "mm", device = cairo_pdf)
-ggsave(file.path(OUT, "Fig5_directional_forest.png"), f5, width = 168, height = 100, units = "mm", dpi = 300)
+ggsave(file.path(OUT, "Fig5_directional_forest.png"), f5, width = 168, height = 100, units = "mm", dpi = 300, bg = "white")
 
 ## ---------------- FIG 4: cross-layer node concordance (underpowered hint) ----------------
 nd <- data.frame(
@@ -63,15 +61,18 @@ f4 <- ggplot(nd, aes(pct, grp)) +
   geom_point(size = 2.4, color = "#0072B2") +
   geom_text(aes(label = paste0(pct, "% (n=", n, ")")), vjust = -1.1, size = 2.5) +
   scale_x_continuous(limits = c(30, 95), breaks = c(40,50,65,80)) +
-  labs(x = "Cross-layer restorative concordance (%)", y = NULL,
-       title = "Node concordance is underpowered, not a finding") +
-  annotate("text", x = 50, y = 0.45, label = "chance", size = 2.2, color = "grey40", hjust = 0.5) +
-  annotate("text", x = 65, y = 0.45, label = "80% power", size = 2.2, color = "grey40", hjust = 0.5) +
-  annotate("text", x = 95, y = "Methylome-free", hjust = 1, vjust = 2.2, size = 2.2, color = "grey30",
+  scale_y_discrete(expand = expansion(add = c(1.35, 0.85))) +
+  labs(x = "Cross-layer restorative concordance (%)", y = NULL) +
+  # reference-line labels at the TOP; caveat note in the expanded bottom margin (no overlap)
+  annotate("text", x = 50, y = 3.72, label = "chance", size = 2.2, color = "grey40", hjust = 0.5) +
+  annotate("text", x = 65, y = 3.72, label = "80% power", size = 2.2, color = "grey40", hjust = 0.5) +
+  annotate("text", x = 95, y = 0.3, hjust = 1, vjust = 1, size = 2.2, color = "grey30", lineheight = 0.9,
            label = "methylome-free 76% is underpowered (n=17)\nAND structurally confounded (methylome Δβ≈0=noise)") +
-  theme_publication_ckm(legend_position = "none")
+  coord_cartesian(clip = "off") +
+  theme_publication_ckm(legend_position = "none") +
+  theme(plot.margin = margin(5.5, 6, 11, 5.5))
 ggsave(file.path(OUT, "Fig4_node_concordance.pdf"), f4, width = 150, height = 78, units = "mm", device = cairo_pdf)
-ggsave(file.path(OUT, "Fig4_node_concordance.png"), f4, width = 150, height = 78, units = "mm", dpi = 300)
+ggsave(file.path(OUT, "Fig4_node_concordance.png"), f4, width = 150, height = 78, units = "mm", dpi = 300, bg = "white")
 
 ## ---------------- FIG 1C: power-bounded exclusion per analysis ----------------
 mag <- read.csv(file.path(SD, "magnitude_effects.csv"))
@@ -102,13 +103,9 @@ f3a <- ggplot(ed, aes(n_causal, outcome, fill = quantitative)) +
   geom_text(aes(label = n_causal), hjust = -0.2, size = 2.5) +
   scale_fill_manual(values = c(yes = "#D55E00", no = "#56B4E9"), guide = "none") +
   scale_x_continuous(limits = c(0, 330), expand = expansion(mult = c(0, 0.02))) +
-  labs(x = "nominated metabolites (n)", y = NULL,
-       title = "eGFR dominates nominated sets by GWAS power",
-       subtitle = "set size ∝ GWAS power (ρ = 0.86), not biology\n→ leave-eGFR-out is primary") +
+  labs(x = "nominated metabolites (n)", y = NULL) +
   coord_cartesian(clip = "off") +
-  theme_publication_ckm(legend_position = "none") +
-  theme(plot.title = element_text(size = 11),
-        plot.subtitle = element_text(size = 8, color = "grey30"))
+  theme_publication_ckm(legend_position = "none")
 
 # (b) the null is stringency-robust (perm P across causal-stringency tiers, all > 0.05)
 st <- read.csv(file.path(SD, "stringency_robustness.csv"))
@@ -134,7 +131,7 @@ f3b <- ggplot(st, aes(perm_p, tier, color = layer)) +
 # panel (f3b) is dropped because it duplicates main Figure 5a (same stringency_robustness.csv);
 # f3b code is retained above but no longer composited into the deposited supplementary figure.
 ggsave(file.path(OUT, "Fig3_robustness.pdf"), f3a, width = 120, height = 95, units = "mm", device = cairo_pdf)
-ggsave(file.path(OUT, "Fig3_robustness.png"), f3a, width = 120, height = 95, units = "mm", dpi = 300)
+ggsave(file.path(OUT, "Fig3_robustness.png"), f3a, width = 120, height = 95, units = "mm", dpi = 300, bg = "white")
 
 cat("wrote Fig5_directional_forest, Fig4_node_concordance, Fig1C_power_exclusion, Fig3_robustness (pdf+png)\n")
 cat("Fig5 entries:", nrow(dir), "| Fig1C panels:", nrow(mag), "| Fig3 tiers:", nrow(st),

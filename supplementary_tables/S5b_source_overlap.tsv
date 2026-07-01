@@ -1,7 +1,7 @@
 component	sources	ancestry	overlap_note
 pQTL	UKB-PPP; deCODE	EUR	none with response cohorts; minor possible UKB↔outcome-GWAS overlap (inflates, not nulls)
-eQTL	GTEx; eQTLGen; eQTL Catalogue	EUR	none
-mQTL	GoDMC; eGTEx	EUR	none
+eQTL	GTEx (via eQTL Catalogue: QTD000266, QTD000116)	EUR	none
+mQTL	GoDMC	EUR	none
 metaboQTL	Chen-CLSA	EUR	none
 Outcome GWAS	8 CKM GWAS (GCST accessions)	mostly EUR	minor possible UKB↔pQTL
 Response cohorts	DiRECT,BBS,STEP,EMPEROR,DIRECT-PLUS,PREDIMED,DRIFT2,Benton,Bagheri,GSE83452/84046	EUR/Western	—

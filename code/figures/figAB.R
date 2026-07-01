@@ -13,10 +13,8 @@ LAYCOL <- c(proteome = "#0072B2", transcriptome = "#009E73", metabolome = "#CC79
 pf <- read.delim(file.path(FD, "perfeature_magnitude.tsv"))
 pf$group <- factor(pf$group, levels = c("nominated", "comparison"))
 lay_order <- c("proteome", "transcriptome", "metabolome", "methylation")
-panel_title <- c(proteome = "Proteome — SomaScan / DiRECT (diet)",
-                 transcriptome = "Transcriptome — liver (diet+bariatric)",
-                 metabolome = "Metabolome — By-Band-Sleeve (bariatric)",
-                 methylation = "Methylome — DIRECT-PLUS (diet)")
+panel_title <- c(proteome = "Proteome", transcriptome = "Transcriptome",
+                 metabolome = "Metabolome", methylation = "Methylome")
 yl <- c(proteome = "|response|  (SD units)", transcriptome = "|response|  (log2 FC)",
         metabolome = "|response|  (SD units)", methylation = "|response|  (|Δβ|)")
 
@@ -45,13 +43,9 @@ mk_panel <- function(L) {
           axis.text.x = element_text(size = 9), axis.text.y = element_text(size = 9))
 }
 panels <- lapply(lay_order, mk_panel)
-figA_grid <- plot_grid(plotlist = panels, ncol = 2, labels = letters[1:4], label_size = 12, label_fontface = "bold")
-figA_title <- ggdraw() + draw_label(
-  "Nominated features respond similarly to comparison features",
-  fontface = "bold", size = 12, x = 0.5, hjust = 0.5)
-figA <- plot_grid(figA_title, figA_grid, ncol = 1, rel_heights = c(0.07, 1))
+figA <- plot_grid(plotlist = panels, ncol = 2, labels = letters[1:4], label_size = 12, label_fontface = "bold")
 ggsave(file.path(OUT, "FigA_responsiveness.pdf"), figA, width = 180, height = 150, units = "mm", device = cairo_pdf)
-ggsave(file.path(OUT, "FigA_responsiveness.png"), figA, width = 180, height = 150, units = "mm", dpi = 300)
+ggsave(file.path(OUT, "FigA_responsiveness.png"), figA, width = 180, height = 150, units = "mm", dpi = 300, bg = "white")
 
 ## ================= FIGURE B: dual-null scatter =================
 dn <- read.delim(file.path(FD, "dualnull.tsv"))

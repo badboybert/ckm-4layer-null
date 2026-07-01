@@ -21,7 +21,7 @@ sA <- ggplot(vd, aes(base_sd, color = group, fill = group)) +
   facet_wrap(~dataset, scales = "free", nrow = 1) +
   scale_color_manual(values = c(comparison = CMP, nominated = NOM), name = NULL) +
   scale_fill_manual(values = c(comparison = CMP, nominated = NOM), name = NULL) +
-  labs(x = expression("baseline inter-individual SD ("*beta*")"), y = "density", title = "Lower-variance regions") +
+  labs(x = expression("baseline inter-individual SD ("*beta*")"), y = "density") +
   th(legend_position = "top") + theme(legend.key.size = unit(7, "pt"))
 
 ## (b) signal vanishes on adjustment
@@ -36,7 +36,7 @@ sB <- ggplot(van, aes(stage, p, color = set, group = set, shape = set)) +
   scale_color_manual(values = c("Benton (adipose, RYGB)" = NOM, "DIRECT-PLUS (blood, diet)" = "#0072B2"), name = NULL) +
   scale_shape_manual(values = c(16, 15), name = NULL) + scale_y_continuous(limits = c(0, 1)) +
   annotate("text", x = 3.4, y = 0.085, label = "P=0.05", color = "red", size = 2.4, hjust = 0) +
-  labs(x = NULL, y = "nominated-vs-comparison perm P", title = "Vanishes on adjustment") +
+  labs(x = NULL, y = "nominated-vs-comparison perm P") +
   th(legend_position = "top") + theme(legend.key.size = unit(7, "pt"))
 
 ## (c) island/promoter enrichment
@@ -49,7 +49,7 @@ sC <- ggplot(enr, aes(OR, row, color = dataset)) +
   geom_errorbarh(aes(xmin = lo, xmax = hi), height = 0.2, linewidth = 0.5) + geom_point(size = 2.1) +
   scale_color_manual(values = c("DIRECT-PLUS" = "#0072B2", "Benton" = NOM), guide = "none") +
   scale_x_continuous(limits = c(0.95, 1.6)) +
-  labs(x = "enrichment OR\n(nominated vs comparison)", y = NULL, title = "Island/promoter enrichment") +
+  labs(x = "enrichment OR\n(nominated vs comparison)", y = NULL) +
   th(legend_position = "none") +
   theme(plot.margin = margin(5.5, 9, 5.5, 5.5))
 
@@ -63,7 +63,7 @@ sD <- ggplot(sm, aes(matched_perm_p, dataset, color = tier, shape = tier)) +
   geom_point(size = 2, position = position_dodge(width = 0.5)) +
   scale_color_manual(values = c(mr_sig = "#6BAED6", smr_primary = "#2171B5", smr_heidi = "#08306B"), name = "tier") +
   scale_shape_manual(values = c(16, 17, 15), name = "tier") + scale_x_continuous(limits = c(0, 1)) +
-  labs(x = "variance-matched perm P", y = NULL, title = "Matched null (all cells)") +
+  labs(x = "variance-matched perm P", y = NULL) +
   th(legend_position = "right") + theme(legend.key.size = unit(7, "pt"))
 
 ## (e) cell-composition adjustment removes the single-cohort signal (leave-eGFR-out)
@@ -122,7 +122,7 @@ sE <- ggplot(mapping = aes(x, p, group = grp)) +
 # CONSISTENCY: e uses the SAME locked-theme body sizes as a-d -- title 9 pt, subtitle
 # 8 pt, axis text/title & legend 9 pt; panel labels 11 pt bold (theme_publication_ckm).
 sE_tall <- sE +
-  labs(title = "Cell composition removes\nthe single-cohort signal",
+  labs(title = NULL,
        subtitle = "DIRECT-PLUS (orange); Leipzig & DRIFT2 (grey)") +
   theme(legend.position = "none",
         plot.title = element_text(size = 9),
@@ -134,5 +134,5 @@ fig4 <- plot_grid(left4, sE_tall, labels = c("", "e"),
                   label_size = 11, label_fontface = "bold",
                   ncol = 2, rel_widths = c(2, 1.0))
 ggsave(file.path(OUT, "Figure_4.pdf"), fig4, width = 274, height = 137, units = "mm", device = cairo_pdf)
-ggsave(file.path(OUT, "Figure_4.png"), fig4, width = 274, height = 137, units = "mm", dpi = 300)
+ggsave(file.path(OUT, "Figure_4.png"), fig4, width = 274, height = 137, units = "mm", dpi = 300, bg = "white")
 cat("wrote Figure_4.{png,pdf} (landscape: a-d 2x2 original size + tall e; harmonised 9/8/11 sizes)\n")

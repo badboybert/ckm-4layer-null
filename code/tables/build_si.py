@@ -7,17 +7,17 @@ H = os.path.dirname(os.path.abspath(__file__)); SUPP = os.path.join(H, "supp")
 
 # (file, caption, embed?) — embed small tables inline; large ones are pointers.
 TABLES = [
- ("S1_feature_flow.tsv", "**Supplementary Table S1. Feature flow per layer.** Number of measured features that were cis-instrumented, genetically nominated, and entered the non-nominated comparison group, for each molecular layer.", True),
- ("S2_nominated_features.tsv", "**Supplementary Table S2. Genetically nominated features (all four layers).** One row per nominated feature with stable identifier (UniProt / Ensembl gene / CpG / HMDB), the CKM outcome(s) it was nominated for, the nomination tier, and instrument details where available (n=1,875: proteome 84, transcriptome 81, methylome 1,395, metabolome 315). The transcriptome set uses cis-MR p<0.05 and colocalization (the source is_causal field is unpopulated and was not used). Methylome instrument counts/F and transcriptome MR outcomes are not available at feature level on disk (NA). Provided as a machine-readable file.", False),
+ ("S1_feature_flow.tsv", "**Supplementary Table S1. Feature flow per layer.** Number of measured features that were cis-instrumented, genetically nominated, and entered the non-nominated comparison group, for each molecular layer. These are the per-representative-contrast sets (the methylome row uses the DIRECT-PLUS cohort; per-cohort methylome counts are in Table 2), a different denominator from the deduplicated nominated master list in Table S2 — the two are not directly comparable feature-by-feature.", True),
+ ("S2_nominated_features.tsv", "**Supplementary Table S2. Genetically nominated features (all four layers).** One row per nominated feature with stable identifier (UniProt / Ensembl gene / CpG / HMDB), the CKM outcome(s) it was nominated for, the nomination tier, and instrument details where available (n=1,875: proteome 84, transcriptome 81, methylome 1,395, metabolome 315). These counts are the deduplicated nominated features (with stable identifiers) across all eight CKM outcomes and nomination tiers — a different denominator from the per-representative-contrast counts in Table S1, so the two are not directly comparable feature-by-feature. The transcriptome set uses cis-MR p<0.05 and colocalization (the source is_causal field is unpopulated and was not used). Methylome instrument counts/F and transcriptome MR outcomes are not available at feature level on disk (NA). Provided as a machine-readable file.", False),
  ("S3_per_outcome_counts.tsv", "**Supplementary Table S3. Per-outcome nomination counts (eGFR dominance).** Number of features nominated for each CKM outcome, illustrating that estimated glomerular filtration rate (the only quantitative trait, best-powered GWAS) dominates the nominated set.", True),
- ("S4_instrument_diagnostics.tsv", "**Supplementary Table S4. Instrument diagnostics.** Median cis-instrument F-statistic, percentage with F>10, and percentage of multi-signal loci, per layer.", True),
+ ("S4_instrument_diagnostics.tsv", "**Supplementary Table S4. Instrument diagnostics.** Median cis-instrument F-statistic, percentage with F>10, and percentage of multi-signal loci, for the proteome and metabolome (transcriptome and methylome feature-level cis-instrument F are not available; see Table S2). Metabolome multi-signal percentage is not defined — metabolites were clustered by shared metaboQTL gene — and is marked NA.", True),
  ("S5a_estimand_ancestry.tsv", "**Supplementary Table S5a. Intervention estimand and ancestry per response cohort.**", True),
  ("S5b_source_overlap.tsv", "**Supplementary Table S5b. Source-overlap and ancestry audit.** QTL and outcome-GWAS sources, ancestry, and overlap with the response cohorts (overlap is minimal and, where present, biases two-sample MR toward observational association, making a null conservative).", True),
  ("S6a_methylome_variance_balance.tsv", "**Supplementary Table S6a. Methylome baseline-variance balance and matched effect size.** Per dataset and nomination tier: paired n, raw and variance-matched permutation P, baseline-SD of nominated vs comparison CpGs and its Mann-Whitney P, OLS-adjusted P, and the matched Cliff's delta with 95% CI.", True),
  ("S6b_proteome_instrument_balance.tsv", "**Supplementary Table S6b. Proteome instrument-strength balance.** Per-instrument cis-F for nominated (n=90) vs comparison (n=1,595) proteins, with summary balance statistics (standardized mean difference of raw and log F; Kolmogorov-Smirnov D and P) and UniProt/gene identifiers. Provided as a machine-readable file.", False),
- ("S7_directional.tsv", "**Supplementary Table S7. Restorative-direction (directional) results.** Per stratum: nominated restorative count/total and percentage, comparison percentage, odds ratio with 95% CI, exact binomial P vs 0.5, within-family Benjamini-Hochberg q (computed across these 15 directional strata; distinct from the manuscript multiplicity-table family-B definition), and Fisher P. Includes the EMPEROR (SGLT2i) and HERITAGE (exercise) strata.", True),
+ ("S7_directional.tsv", "**Supplementary Table S7. Restorative-direction (directional) results.** Per stratum: nominated restorative count/total and percentage, comparison percentage, odds ratio with 95% CI, exact binomial P vs 0.5, within-family Benjamini-Hochberg q (computed across these 15 directional strata; distinct from the manuscript multiplicity-table family-B definition), and Fisher P. Includes the EMPEROR (SGLT2i) and HERITAGE (exercise) strata. For two-group strata, the odds-ratio Wald P reported in the main text (e.g. HERITAGE OR 1.64, P = 0.18) corresponds to the OR and its 95% CI; the binomial-vs-0.5 and Fisher P columns are complementary one-group and exact tests. The margin-preserving permutation (Methods) is the primary directional test; the binomial-vs-0.5 and odds-ratio columns are descriptive secondary summaries.", True),
  ("S8a_crossplatform_proteins.tsv", "**Supplementary Table S8a. Cross-platform nominated proteins.** Proteins nominated on both Olink/UKB-PPP and SomaScan/deCODE, and whether each responded preferentially.", True),
- ("S8b_node_bridge_matrix.tsv", "**Supplementary Table S8b. Cross-layer node-bridge matrix.** Full member-gene lists (no ellipsis) for every pairwise, three-way and four-way overlap among the 74 multi-layer reversal-tested causal nodes (HGNC symbols). See header notes for the universe definition and its relationship to the broader inline computation.", True),
+ ("S8b_node_bridge_matrix.tsv", "**Supplementary Table S8b. Cross-layer node-bridge matrix.** Full member-gene lists (no ellipsis) for every pairwise, three-way and four-way overlap among the 74 multi-layer reversal-tested genetically-nominated nodes (HGNC symbols). The node universe is the set of genes nominated for any non-eGFR CKM outcome and reversal-tested in at least two layers; 'NA' denotes no shared genes. Provided as a single-header, tab-separated, machine-readable file.", True),
  ("S9_software_versions.tsv", "**Supplementary Table S9. Software, package versions, random seeds, and code/data availability.**", True),
  ("S10a_cellcomp_contrast.tsv", "**Supplementary Table S10a. Cell-composition sensitivity of the methylome contrast.** Variance-matched permutation P for nominated vs comparison CpGs, before (matchP_unadj) and after (matchP_celladj) adjusting each CpG's within-person change for the within-person change in EpiDISH-estimated blood cell-type proportions, for the three blood cohorts under both the eGFR-inclusive and leave-eGFR-out nominated sets, with within-config Benjamini-Hochberg q. No tier survives FDR in either configuration. (For DIRECT-PLUS and Leipzig the recomputed unadjusted values equal the deposited reversal tables exactly; for DRIFT2 they differ slightly owing to QC/pairing but are likewise non-significant.)", True),
  ("S10b_cellcomp_fractions.tsv", "**Supplementary Table S10b. Mean within-person change in estimated blood cell-type fractions** (post - pre) per cohort, from EpiDISH reference-based deconvolution.", True),
@@ -43,7 +43,14 @@ ALT_TEXT = """## Figure alt text (accessibility)
 - **Supplementary Figures S1-S4.** As described in the legends above."""
 
 def md_table(df, maxrows=40):
-    df = df.head(maxrows)
+    df = df.head(maxrows).copy()
+    # Columns whose non-null values are all whole numbers are counts that pandas
+    # coerced to float when NA was present (e.g. 92.0); render them as integers.
+    for c in df.columns:
+        if df[c].dtype.kind == "f":
+            nn = df[c].dropna()
+            if len(nn) and (nn == nn.round()).all():
+                df[c] = df[c].astype("Int64")
     h = "| " + " | ".join(str(c) for c in df.columns) + " |"
     sep = "|" + "|".join(["---"] * len(df.columns)) + "|"
     rows = ["| " + " | ".join("" if pd.isna(v) else str(v) for v in r) + " |" for r in df.itertuples(index=False)]
@@ -51,7 +58,7 @@ def md_table(df, maxrows=40):
 
 out = ["# Supplementary Information",
        "",
-       "Genetic nomination for cardiovascular-kidney-metabolic disease is not consistently associated with greater molecular response to heterogeneous weight-loss interventions.",
+       "Genetic nomination for cardiovascular-kidney-metabolic disease is not consistently associated with greater molecular response to weight-loss and cardiometabolic interventions",
        "",
        "## Supplementary Tables", ""]
 for fn, cap, embed in TABLES:
@@ -62,7 +69,7 @@ for fn, cap, embed in TABLES:
         out.append("")
         out.append(md_table(df))
     elif not embed:
-        out.append(f"\n*(Machine-readable file: `supp/{fn}`.)*")
+        out.append("\n*(Provided as a machine-readable supplementary file.)*")
     out.append("")
 out.append(SUPP_FIGS); out.append(""); out.append(ALT_TEXT); out.append("")
 open(os.path.join(H, "SUPPLEMENTARY_INFORMATION.md"), "w", encoding="utf-8").write("\n".join(out))

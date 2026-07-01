@@ -72,3 +72,50 @@ set_publication_defaults_ckm <- function() {
   update_geom_defaults("text",    list(size = GEOM_TEXT_MM, family = BASE_FONT))
   update_geom_defaults("errorbar",list(linewidth = 0.4, width = 0.15))
 }
+
+# =============================================================================
+# VARIANT "flat inside" (committed 2026-06-28; axes param added 2026-06-28) ---
+# Uniform body font at the LOCKED size (9 pt) + inside bordered legend + boxed
+# in-plot annotations, on the CLEAN base (gridlines off) — NOT the framed/gridlined
+# full-flat (8 pt) variant. Callable for any CKM figure that wants the self-
+# annotated, "inside-boxed" Nat-Commun-ish look while keeping the project's 9 pt.
+#
+# ⚠ AXIS-LINE RULE (do not hand-blank lines per panel — use the `axes` arg):
+#   the base is theme_classic, which draws BOTH the x (bottom) and y (left) axis
+#   lines (an L). On panels where an axis carries no real/labelled scale (heatmaps;
+#   forests whose categories live in an inside legend instead of y-tick labels),
+#   that bare line reads as a STRAY partial frame. `axes` blanks the unused line(s):
+#     axes="both" (DEFAULT) — standard x/y plot: keep the L (e.g. regional Manhattan, scatter).
+#     axes="x"    — keep bottom only      (e.g. forest with inside legend / no y labels: F4d, F4f).
+#     axes="y"    — keep left only.
+#     axes="none" — no axis lines/ticks   (e.g. tile heatmap: F3b; or pair with no-axis text for funnels).
+#
+#   usage:  p + theme_flat_inside(legend_position = c(0.80, 0.22), axes = "x")
+#   boxed callouts (facet-aware): geom_box_label(data = df, aes(x, y, label), ...)
+theme_flat_inside <- function(base_size = BASE_FONT_SIZE, base_family = BASE_FONT,
+                              legend_position = c(0.80, 0.22),
+                              axes = c("both", "x", "y", "none")) {
+  axes <- match.arg(axes)
+  th <- theme_publication_ckm(base_size = base_size, base_family = base_family) +
+    theme(
+      plot.subtitle    = element_text(size = base_size),   # force uniform (flat)
+      strip.text       = element_text(size = base_size),
+      legend.position  = legend_position,
+      legend.background = element_rect(fill = "white", color = "black", linewidth = 0.3),
+      legend.margin    = margin(2, 4, 2, 4),
+      legend.key       = element_rect(fill = "white", color = NA),
+      legend.key.size  = unit(11, "pt")
+    )
+  th + switch(axes,
+    both = theme(),
+    x    = theme(axis.line.y = element_blank(), axis.ticks.y = element_blank()),
+    y    = theme(axis.line.x = element_blank(), axis.ticks.x = element_blank()),
+    none = theme(axis.line = element_blank(), axis.ticks = element_blank()))
+}
+
+# White-filled, thin-bordered text callout at the flat size (ggplot2 4.0: border
+# is `linewidth`, not the deprecated `label.size`). Works inside facets (pass data).
+geom_box_label <- function(..., size_pt = BASE_FONT_SIZE, color = "grey20") {
+  ggplot2::geom_label(..., fill = "white", color = color, linewidth = 0.25,
+                      size = size_pt / .pt, label.padding = unit(1.4, "pt"))
+}

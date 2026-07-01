@@ -19,8 +19,9 @@ a <- ggplot(st, aes(perm_p, tier, colour=Layer)) +
   geom_point(size=2.4) +
   scale_colour_manual(values=LAY, name="Layer", breaks=names(LAY)) +
   scale_x_continuous(limits=c(0,1), breaks=c(0.05,0.5,1)) +
-  labs(title="a  Robust across stringency tiers", x="nominated-vs-comparison permutation P", y=NULL) +
-  theme_publication_ckm(legend_position="right") + BUMP + theme(legend.key.size=unit(8,"pt"))
+  labs(x="nominated-vs-comparison permutation P", y=NULL) +
+  theme_publication_ckm(legend_position="right") + BUMP +
+  theme(legend.key.size=unit(8,"pt"), plot.margin=margin(14, 5.5, 5.5, 5.5))
 
 ## b: instrument strength + multi-signal
 iF <- read.delim(file.path(FD,"rob_instrF.tsv")); iF$layer<-factor(iF$layer, levels=c("Proteome","Metabolome"))
@@ -32,9 +33,7 @@ b <- ggplot(iF, aes(layer, F, fill=layer)) +
   scale_fill_manual(values=LAY, guide="none") + scale_y_log10() +
   annotate("text", x=1, y=14, label="100% F>10", size=2.6, colour="grey25", vjust=1) +
   annotate("text", x=2, y=14, label="100% F>10", size=2.6, colour="grey25", vjust=1) +
-  labs(title="b  Instruments are strong (F-stat, log)",
-       subtitle="72% of proteome loci are multi-signal\n(coloc.abf caveat — MR-tier also null)",
-       x=NULL, y="cis-instrument F-statistic") +
+  labs(x=NULL, y="cis-instrument F-statistic") +
   theme_publication_ckm(legend_position="none") + BUMP
 
 ## c: baseline-property balance (proteome instrument strength, leave-eGFR-out set)
@@ -43,9 +42,7 @@ c <- ggplot(ba, aes(group, value, fill=group)) +
   geom_violin(scale="width", linewidth=0.3, alpha=0.85, colour="grey40") +
   geom_boxplot(width=0.13, outlier.shape=NA, fill="white", linewidth=0.3) +
   scale_fill_manual(values=c(nominated="#E69F00", comparison="#BBBBBB"), guide="none") + scale_y_log10() +
-  labs(title="c  Baseline-property balance (proteome)",
-       subtitle="Nominated proteins are better-instrumented\n(median F 800 vs 373; MWU P<0.001) — disclosed",
-       x=NULL, y="cis-instrument F-statistic (log)") +
+  labs(x=NULL, y="cis-instrument F-statistic (log)") +
   theme_publication_ckm(legend_position="none") + BUMP
 
 ## d: dependence / clustering (features vs effective independent units)
@@ -59,14 +56,11 @@ d <- ggplot(ud, aes(layer, n, fill=kind)) +
   geom_text(aes(label=comma(n)), position=position_dodge(0.7), vjust=-0.4, size=2.7) +
   scale_fill_manual(values=c("features"="#999999","independent loci/genes"="#0072B2"), name=NULL) +
   scale_y_continuous(expand=expansion(mult=c(0,0.18))) +
-  labs(title="d  Dependence-aware resampling unit", subtitle="690 metabolites → 454 metaboQTL genes (0.66×)",
-       x=NULL, y="number of units") +
+  labs(x=NULL, y="number of units") +
   theme_publication_ckm(legend_position="bottom") + BUMP + theme(legend.key.size=unit(9,"pt"))
 
-g <- plot_grid(a,b,c,d, ncol=2, rel_heights=c(1,1))
-title <- ggdraw()+draw_label("The null is robust to nomination stringency, instrument strength, baseline balance, and feature dependence",
-                             fontface="bold", size=11, x=0.5, hjust=0.5)
-G <- plot_grid(title, g, ncol=1, rel_heights=c(0.05,1))
+G <- plot_grid(a,b,c,d, ncol=2, rel_heights=c(1,1),
+               labels=c("a","b","c","d"), label_fontface="bold", label_size=12)
 ggsave(file.path(OUT,"FigG_robustness_synthesis.pdf"), G, width=200, height=165, units="mm", device=cairo_pdf)
-ggsave(file.path(OUT,"FigG_robustness_synthesis.png"), G, width=200, height=165, units="mm", dpi=300)
+ggsave(file.path(OUT,"FigG_robustness_synthesis.png"), G, width=200, height=165, units="mm", dpi=300, bg="white")
 cat("wrote FigG_robustness_synthesis\n")

@@ -7,13 +7,15 @@ import os, re, sys
 from docx import Document
 from docx.shared import Pt, RGBColor, Inches
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_LINE_SPACING
+from docx.enum.section import WD_ORIENT
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-# optional argv: build_manuscript_docx.py [input.md] [output.docx]
+# optional argv: build_manuscript_docx.py [input.md] [output.docx] [landscape]
 MD = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(HERE, "MANUSCRIPT.md")
 OUT = os.path.abspath(sys.argv[2]) if len(sys.argv) > 2 else os.path.join(HERE, "MANUSCRIPT.docx")
+LANDSCAPE = len(sys.argv) > 3 and sys.argv[3].lower() == "landscape"
 # rendered figures to embed above their legend (filled in as figures are built)
 FIGMAP = {
     "Figure 1": os.path.join(HERE, "figures", "Figure_1.png"),
@@ -30,7 +32,11 @@ pf = n.paragraph_format; pf.line_spacing_rule = WD_LINE_SPACING.ONE_POINT_FIVE; 
 
 # continuous line numbers (submission convenience)
 sect = doc.sections[0]
-sect.page_width, sect.page_height = Pt(612), Pt(792)  # US Letter (8.5x11 in pt)
+if LANDSCAPE:
+    sect.orientation = WD_ORIENT.LANDSCAPE
+    sect.page_width, sect.page_height = Pt(792), Pt(612)  # US Letter landscape
+else:
+    sect.page_width, sect.page_height = Pt(612), Pt(792)  # US Letter (8.5x11 in pt)
 for m in ("top_margin", "bottom_margin", "left_margin", "right_margin"):
     setattr(sect, m, Pt(72))
 sectPr = sect._sectPr
