@@ -13,6 +13,6 @@ R: cowplot	1.1.3
 R: limma	3.62.2
 R: data.table	1.15.4
 random seed	42 (numpy default_rng; methylation/metabolome contrast + figure engines); metabolite_mr_robust.py = seed 7
-code repository	https://github.com/badboybert/ckm-4layer-null (v1.0)
+code repository	https://github.com/badboybert/ckm-4layer-null (v1.2)
 archive DOI	10.5281/zenodo.20965272
 OS	Windows-11-10.0.26200-SP0
