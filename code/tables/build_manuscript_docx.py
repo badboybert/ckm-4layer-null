@@ -24,6 +24,7 @@ FIGMAP = {
     "Figure 4": os.path.join(HERE, "figures", "Figure_4.png"),
     "Figure 5": os.path.join(HERE, "figures", "Figure_5.png"),
 }
+SUPPFIGMAP = {f"Supplementary Figure S{k}": os.path.join(HERE, "figures", f"SupplFig_S{k}.png") for k in range(1, 6)}
 
 doc = Document()
 # clean core metadata (strip python-docx template defaults: "python-docx" creator/description + 2013 date)
@@ -78,7 +79,11 @@ def add_table(rows):
         rc = t.add_row().cells
         for j in range(len(header)):
             add_runs(rc[j].paragraphs[0], brow[j] if j < len(brow) else "")
+    # repeat the header row on each page and keep rows from splitting across pages
+    hdrPr = t.rows[0]._tr.get_or_add_trPr()
+    _th = OxmlElement("w:tblHeader"); _th.set(qn("w:val"), "true"); hdrPr.append(_th)
     for row in t.rows:
+        row._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
         for c in row.cells:
             for p in c.paragraphs:
                 p.paragraph_format.space_after = Pt(1)
@@ -117,9 +122,13 @@ while i < len(lines):
     else:
         # embed a rendered figure image just above its legend line ("**Figure N. ...")
         m = re.match(r"^\*\*(Figure \d+)\.", ln_)
+        ms = re.match(r"^\*\*(Supplementary Figure S\d+)\.", ln_)
         if m and FIGMAP.get(m.group(1)) and os.path.exists(FIGMAP[m.group(1)]):
             pic = doc.add_paragraph(); pic.alignment = WD_ALIGN_PARAGRAPH.CENTER
             pic.add_run().add_picture(FIGMAP[m.group(1)], width=Inches(6.5))
+        elif ms and SUPPFIGMAP.get(ms.group(1)) and os.path.exists(SUPPFIGMAP[ms.group(1)]):
+            pic = doc.add_paragraph(); pic.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            pic.add_run().add_picture(SUPPFIGMAP[ms.group(1)], width=Inches(6.0))
         add_runs(doc.add_paragraph(), ln_)
     i += 1
 

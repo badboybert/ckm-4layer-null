@@ -11,6 +11,9 @@ BUMP <- theme(plot.title=element_text(size=10.5), axis.title=element_text(size=1
 
 ## a: nomination-stringency robustness (perm P across tiers x layer)
 st <- read.csv(file.path(H,"source_data/stringency_robustness.csv"))
+st$tier <- sub("wmed-robust", "weighted-median-robust", st$tier)
+st$tier <- sub("variance-matched smr", "variance-matched SMR", st$tier)
+st$tier <- sub("variance-matched mr_sig", "variance-matched MR", st$tier)
 st$Layer <- factor(recode(st$layer, methylation="Methylome", metabolite="Metabolome", proteome="Proteome", transcriptome="Transcriptome"), levels=names(LAY))
 st <- st[order(st$Layer, st$perm_p),]; st$tier <- factor(st$tier, levels=st$tier)
 a <- ggplot(st, aes(perm_p, tier, colour=Layer)) +
@@ -33,7 +36,7 @@ b <- ggplot(iF, aes(layer, F, fill=layer)) +
   scale_fill_manual(values=LAY, guide="none") + scale_y_log10() +
   annotate("text", x=1, y=14, label="100% F>10", size=2.6, colour="grey25", vjust=1) +
   annotate("text", x=2, y=14, label="100% F>10", size=2.6, colour="grey25", vjust=1) +
-  labs(x=NULL, y="cis-instrument F-statistic") +
+  labs(x=NULL, y="cis-instrument F-statistic (log)") +
   theme_publication_ckm(legend_position="none") + BUMP
 
 ## c: baseline-property balance (proteome instrument strength, leave-eGFR-out set)

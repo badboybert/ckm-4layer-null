@@ -15,21 +15,21 @@ g <- function(d) mr[mr$dataset == d, ]
 mb <- read.csv(file.path(SD, "metabolome_restorative.tsv"), sep = "\t")  # final metabolome ORs (traceable)
 mbg <- function(p) mb[mb$panel == p, ]
 dir <- data.frame(
-  layer = c("proteome","proteome","proteome","proteome",
+  layer = c("proteome","proteome","proteome","proteome","proteome",
             "transcriptome","transcriptome","metabolite","metabolite","metabolite",
             "methylation","methylation","methylation","methylation","methylation","pooled"),
-  lab = c("Olink coloc (bariatric)","SomaScan MR (diet)","Olink MR (bariatric)","Olink EMPEROR (SGLT2i)",
-          "liver MR (diet+bari.)","liver coloc",
+  lab = c("Olink coloc (bariatric)","SomaScan MR (diet)","Olink MR (bariatric)","Olink EMPEROR (SGLT2i)","HERITAGE (exercise)",
+          "liver MR (diet + bariatric)","liver coloc",
           "Bagheri (bariatric)","BBS (bariatric)","DiRECT met. (diet)",
           "DIRECT-PLUS (diet)","PREDIMED (diet)","Leipzig (bariatric)","Benton (RYGB)","DRIFT2 (behavioral)",
           "POOLED 3-modality"),
-  OR = c(2.39,1.51,1.07,1.36, 0.80,0.99,
+  OR = c(2.39,1.51,1.07,1.36,1.64, 0.80,0.99,
          mbg("Bagheri (bariatric)")$OR, mbg("BBS (bariatric)")$OR, mbg("DiRECT (diet)")$OR,
          g("DIRECT-PLUS")$OR, g("PREDIMED")$OR, g("Leipzig")$OR, g("Benton(adipose)")$OR, g("DRIFT2")$OR, 1.132),
-  lo = c(0.91,0.97,0.67,0.83, 0.47,0.45,
+  lo = c(0.91,0.97,0.67,0.83,0.79, 0.47,0.45,
          mbg("Bagheri (bariatric)")$lo, mbg("BBS (bariatric)")$lo, mbg("DiRECT (diet)")$lo,
          g("DIRECT-PLUS")$lo, g("PREDIMED")$lo, g("Leipzig")$lo, g("Benton(adipose)")$lo, g("DRIFT2")$lo, 0.859),
-  hi = c(6.27,2.37,1.72,2.23, 1.37,2.19,
+  hi = c(6.27,2.37,1.72,2.23,3.40, 1.37,2.19,
          mbg("Bagheri (bariatric)")$hi, mbg("BBS (bariatric)")$hi, mbg("DiRECT (diet)")$hi,
          g("DIRECT-PLUS")$hi, g("PREDIMED")$hi, g("Leipzig")$hi, g("Benton(adipose)")$hi, g("DRIFT2")$hi, 1.493))
 dir$layer <- factor(dir$layer, levels = c("pooled","methylation","metabolite","transcriptome","proteome"))
@@ -39,7 +39,8 @@ f5 <- ggplot(dir, aes(OR, lab, color = layer)) +
   geom_errorbarh(aes(xmin = lo, xmax = hi), height = 0.28, linewidth = 0.5) +
   geom_point(aes(shape = layer == "pooled"), size = 2.2, stroke = 0.7, fill = "white") +
   scale_color_manual(values = LAYCOL, name = "Layer",
-                     breaks = c("proteome","transcriptome","metabolite","methylation","pooled")) +
+                     breaks = c("proteome","transcriptome","metabolite","methylation","pooled"),
+                     labels = c("Proteome","Transcriptome","Metabolome","Methylome","Pooled")) +
   scale_shape_manual(values = c(`FALSE` = 16, `TRUE` = 18), guide = "none") +
   scale_x_continuous(trans = "log", breaks = c(0.5,1,2,4), limits = c(0.42, 6.6)) +
   labs(x = "Restorative OR (nominated vs comparison)", y = NULL) +
@@ -61,16 +62,14 @@ f4 <- ggplot(nd, aes(pct, grp)) +
   geom_point(size = 2.4, color = "#0072B2") +
   geom_text(aes(label = paste0(pct, "% (n=", n, ")")), vjust = -1.1, size = 2.5) +
   scale_x_continuous(limits = c(30, 95), breaks = c(40,50,65,80)) +
-  scale_y_discrete(expand = expansion(add = c(1.35, 0.85))) +
+  scale_y_discrete(expand = expansion(add = c(0.85, 0.85))) +
   labs(x = "Cross-layer restorative concordance (%)", y = NULL) +
   # reference-line labels at the TOP; caveat note in the expanded bottom margin (no overlap)
   annotate("text", x = 50, y = 3.72, label = "chance", size = 2.2, color = "grey40", hjust = 0.5) +
   annotate("text", x = 65, y = 3.72, label = "80% power", size = 2.2, color = "grey40", hjust = 0.5) +
-  annotate("text", x = 95, y = 0.3, hjust = 1, vjust = 1, size = 2.2, color = "grey30", lineheight = 0.9,
-           label = "methylome-free 76% is underpowered (n=17)\nAND structurally confounded (methylome Δβ≈0=noise)") +
   coord_cartesian(clip = "off") +
   theme_publication_ckm(legend_position = "none") +
-  theme(plot.margin = margin(5.5, 6, 11, 5.5))
+  theme(plot.margin = margin(5.5, 6, 5.5, 5.5))
 ggsave(file.path(OUT, "Fig4_node_concordance.pdf"), f4, width = 150, height = 78, units = "mm", device = cairo_pdf)
 ggsave(file.path(OUT, "Fig4_node_concordance.png"), f4, width = 150, height = 78, units = "mm", dpi = 300, bg = "white")
 
@@ -101,7 +100,7 @@ ed$outcome <- factor(ed$outcome, levels = ed$outcome[order(ed$n_causal)])
 f3a <- ggplot(ed, aes(n_causal, outcome, fill = quantitative)) +
   geom_col(width = 0.7) +
   geom_text(aes(label = n_causal), hjust = -0.2, size = 2.5) +
-  scale_fill_manual(values = c(yes = "#D55E00", no = "#56B4E9"), guide = "none") +
+  scale_fill_manual(values = c(yes = "#B5507F", no = "#DDA8C6"), guide = "none") +
   scale_x_continuous(limits = c(0, 330), expand = expansion(mult = c(0, 0.02))) +
   labs(x = "nominated metabolites (n)", y = NULL) +
   coord_cartesian(clip = "off") +

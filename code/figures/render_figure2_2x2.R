@@ -42,20 +42,15 @@ pooled <- data.frame(row="POOLED (random-effects, 13)", Layer=NA,
 mag2 <- rbind(mag[,c("row","Layer","cliffs_delta","ci_lo","ci_hi","n_causal")], pooled)
 mag2$row <- factor(mag2$row, levels=rev(mag2$row))
 
-# headline money number, preserved as a boxed callout near the pooled diamond
-# (the only subtitle worth keeping; everything else lives in the Fig 2 legend)
-callout2a <- data.frame(cliffs_delta=0.31,
-                        row=factor("POOLED (random-effects, 13)", levels=levels(mag2$row)),
-                        lab="Pooled δ = −0.003\n[−0.016, +0.010]; I² = 0%")
-
 pa <- ggplot(mag2, aes(cliffs_delta, row, colour=Layer)) +
   annotate("rect", xmin=-0.1, xmax=0.1, ymin=-Inf, ymax=Inf, fill=BAND_FILL) +
   geom_vline(xintercept=0, linetype="dashed", colour="grey50", linewidth=0.3) +
   geom_errorbarh(aes(xmin=ci_lo, xmax=ci_hi), height=0.25, linewidth=0.45) +
   geom_point(aes(shape=is.na(Layer)), size=2.0) +
-  geom_label(data=callout2a, aes(x=cliffs_delta, y=row, label=lab), inherit.aes=FALSE,
-             hjust=1, vjust=0.5, size=2.5, fill="white", colour="grey20",
-             label.size=0.3, label.r=unit(1.5,"pt"), lineheight=0.9) +
+  geom_point(data=subset(mag2, is.na(Layer)), shape=18, size=4.0, colour="black") +
+  annotate("label", x=-0.30, y=4.6, label="Pooled δ = −0.003\n[−0.016, +0.010]; I² = 0%",
+           hjust=0, vjust=0.5, size=2.5, fill="white", colour="grey20",
+           label.size=0.3, label.r=unit(1.5,"pt"), lineheight=0.9) +
   scale_colour_manual(values=LAY, name="Layer", na.value="black", breaks=names(LAY), limits=names(LAY)) +
   scale_shape_manual(values=c(`FALSE`=16, `TRUE`=18), guide="none") +
   scale_x_continuous(limits=c(-0.32, 0.32)) +
@@ -92,9 +87,10 @@ pc <- ggplot(dn, aes(cliffs_delta, logOR, colour=Layer)) +
   geom_vline(xintercept=0, linetype="dashed", colour="grey50", linewidth=0.3) +
   geom_hline(yintercept=0, linetype="dashed", colour="grey50", linewidth=0.3) +
   geom_point(size=2.4) +
-  annotate("text", x=meth_pt$cliffs_delta - 0.004, y=meth_pt$logOR - 0.06,
-           label="DIRECT-PLUS\n(variance; Fig 4)",
-           hjust=0.5, vjust=1, size=2.2, colour="grey30", lineheight=0.9) +
+  annotate("segment", x=meth_pt$cliffs_delta, y=meth_pt$logOR, xend=0.0, yend=0.44,
+           colour="grey55", linewidth=0.3) +
+  annotate("text", x=0.0, y=0.49, label="DIRECT-PLUS\n(variance; Fig 4)",
+           hjust=0.5, vjust=0.5, size=2.2, colour="grey30", lineheight=0.9) +
   scale_colour_manual(values=LAY, name="Layer", breaks=names(LAY), limits=names(LAY), na.value="black", guide="none") +
   scale_x_continuous(limits=c(-0.14, 0.15)) +
   scale_y_continuous(limits=c(-0.30, 0.55)) +
@@ -110,7 +106,7 @@ summ_df <- unique(null_df[, c("layer","dataset","observed_delta","perm_p")])
 
 null_df$Layer <- factor(null_df$layer, levels=names(LAY))
 summ_df$Layer <- factor(summ_df$layer, levels=names(LAY))
-summ_df$ann <- sprintf("δ = %+.3f\nP[perm] = %.2f", summ_df$observed_delta, summ_df$perm_p)
+summ_df$ann <- sprintf("δ = %+.3f", summ_df$observed_delta)
 null_plot <- droplevels(subset(null_df, layer != "Methylome"))
 summ_plot <- droplevels(subset(summ_df, layer != "Methylome"))
 

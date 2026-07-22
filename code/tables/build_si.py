@@ -58,7 +58,7 @@ def md_table(df, maxrows=40):
 
 out = ["# Supplementary Information",
        "",
-       "Genetic nomination for cardiovascular-kidney-metabolic disease is not consistently associated with greater molecular response to weight-loss and cardiometabolic interventions",
+       "Genetically nominated cardiovascular-kidney-metabolic features are not preferentially responsive to weight-loss and cardiometabolic interventions",
        "",
        "## Supplementary Tables", ""]
 for fn, cap, embed in TABLES:

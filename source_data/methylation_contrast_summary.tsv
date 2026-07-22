@@ -1,4 +1,4 @@
-dataset	tissue	intervention	n_pairs	tier	raw_perm_p	matched_perm_p	baseSD_nominated	baseSD_comparison	baseSD_p	ols_p	note
+dataset	tissue	intervention	n_pairs	tier	raw_perm_p	matched_perm_p	baseSD_causal	baseSD_byst	baseSD_p	ols_p	note
 DIRECT-PLUS	blood	Med-diet 18mo	256	mr_sig	0.374	0.0675	0.0303	0.0321	2.3e-6	0.0103	definitive; matched null
 DIRECT-PLUS	blood	Med-diet 18mo	256	smr_primary	0.247	0.216	0.0295	0.0321	2e-5	0.00427	matched null
 DIRECT-PLUS	blood	Med-diet 18mo	256	smr_heidi	0.078	0.79	0.0281	0.0321	4e-5	0.442	matched null

@@ -29,13 +29,13 @@ van <- data.frame(
   stage = factor(rep(c("raw |Δβ|", "matched\n(SD×ext)", "matched\n(+mean)", "M-value"), 2),
                  levels = c("raw |Δβ|", "matched\n(SD×ext)", "matched\n(+mean)", "M-value")),
   p = c(0.020, 0.436, 0.883, 0.126, 0.247, 0.216, 0.509, 0.067),
-  set = rep(c("Benton (adipose, RYGB)", "DIRECT-PLUS (blood, diet)"), each = 4))
+  set = rep(c("Benton", "DIRECT-PLUS"), each = 4))
 sB <- ggplot(van, aes(stage, p, color = set, group = set, shape = set)) +
   geom_hline(yintercept = 0.05, linetype = "dashed", color = "red", linewidth = 0.4) +
   geom_line(linewidth = 0.6) + geom_point(size = 2.2) +
-  scale_color_manual(values = c("Benton (adipose, RYGB)" = NOM, "DIRECT-PLUS (blood, diet)" = "#0072B2"), name = NULL) +
+  scale_color_manual(values = c("Benton" = NOM, "DIRECT-PLUS" = "#0072B2"), name = NULL) +
   scale_shape_manual(values = c(16, 15), name = NULL) + scale_y_continuous(limits = c(0, 1)) +
-  annotate("text", x = 3.4, y = 0.085, label = "P=0.05", color = "red", size = 2.4, hjust = 0) +
+  annotate("text", x = 0.7, y = 0.14, label = "P = 0.05", color = "red", size = 2.4, hjust = 0) +
   labs(x = NULL, y = "nominated-vs-comparison perm P") +
   th(legend_position = "top") + theme(legend.key.size = unit(7, "pt"))
 
@@ -61,8 +61,10 @@ sm <- sm[!is.na(sm$tier), ]
 sD <- ggplot(sm, aes(matched_perm_p, dataset, color = tier, shape = tier)) +
   geom_vline(xintercept = 0.05, linetype = "dashed", color = "red", linewidth = 0.4) +
   geom_point(size = 2, position = position_dodge(width = 0.5)) +
-  scale_color_manual(values = c(mr_sig = "#6BAED6", smr_primary = "#2171B5", smr_heidi = "#08306B"), name = "tier") +
-  scale_shape_manual(values = c(16, 17, 15), name = "tier") + scale_x_continuous(limits = c(0, 1)) +
+  scale_color_manual(values = c(mr_sig = "#6BAED6", smr_primary = "#2171B5", smr_heidi = "#08306B"),
+                     name = "Nomination tier", labels = c("MR-significant", "SMR-primary", "SMR-HEIDI")) +
+  scale_shape_manual(values = c(16, 17, 15), name = "Nomination tier",
+                     labels = c("MR-significant", "SMR-primary", "SMR-HEIDI")) + scale_x_continuous(limits = c(0, 1)) +
   labs(x = "variance-matched perm P", y = NULL) +
   th(legend_position = "right") + theme(legend.key.size = unit(7, "pt"))
 
@@ -100,10 +102,10 @@ sE <- ggplot(mapping = aes(x, p, group = grp)) +
   geom_line(data = ccl_dp, color = NOM, linewidth = 0.8) +
   geom_point(data = ccl_dp, color = NOM, size = 2.3) +
   geom_point(data = blip, shape = 1, size = 5, stroke = 0.8, color = NOM) +
-  scale_color_manual(values = c("Leipzig" = "#9A9A9A", "DRIFT2" = "#C4C4C4"), name = NULL,
+  scale_color_manual(values = c("Leipzig" = "#6E6E6E", "DRIFT2" = "#9A9A9A"), name = NULL,
                      breaks = c("Leipzig", "DRIFT2")) +
   scale_y_continuous(limits = c(0, 1.02), breaks = c(0, 0.25, 0.5, 0.75, 1)) +
-  annotate("text", x = 2, y = 0.05, label = "P = 0.05", color = "red", size = 2.3, hjust = 1, vjust = -0.6) +
+  annotate("text", x = 1.5, y = 0.10, label = "P = 0.05", color = "red", size = 2.3, hjust = 0.5) +
   coord_cartesian(clip = "off", xlim = c(1, 2)) +
   labs(x = NULL, y = "leave-eGFR-out\nvariance-matched perm P",
        title = "Cell-composition adjustment removes the single-cohort signal",

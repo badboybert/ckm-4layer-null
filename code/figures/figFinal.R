@@ -24,7 +24,7 @@ b <- ggplot(fl, aes(n, stage, colour=layer)) +
   geom_segment(aes(x=1, xend=n, yend=stage), linewidth=0.5) + geom_point(size=2.4) +
   geom_text(aes(label=comma(n)), hjust=-0.22, size=2.7, colour="grey20") +
   facet_wrap(~layer, ncol=4, scales="free_x") +
-  scale_colour_manual(values=LAY, guide="none") + scale_x_log10(expand=expansion(mult=c(0.04,0.6))) +
+  scale_colour_manual(values=LAY, guide="none") + scale_x_log10(expand=expansion(mult=c(0.04,0.6)), labels=scales::label_log()) +
   labs(x="features (log)", y=NULL) +
   theme_publication_ckm(legend_position="none") + BUMP + theme(axis.text.x=element_text(size=7.5))
 
@@ -36,6 +36,7 @@ cc <- ggplot(cal, aes(neglog10q, lab)) +
   geom_vline(xintercept=1, linetype="dashed", colour="grey50", linewidth=0.3) +
   geom_segment(aes(x=1, xend=neglog10q, yend=lab), colour="#0072B2", linewidth=0.5) +
   geom_point(colour="#0072B2", size=2.6) +
+  annotate("text", x=1.05, y=0.7, label="q = 0.10", hjust=0, size=2.5, colour="grey45") +
   labs(x=expression(-log[10]~italic(q)), y=NULL) +
   coord_cartesian(clip="off") +
   theme_publication_ckm(legend_position="none") + BUMP +
