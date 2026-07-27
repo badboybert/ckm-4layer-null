@@ -31,7 +31,7 @@ SUPP_FIGS = """## Supplementary Figure legends
 
 **Supplementary Figure S3. eGFR-set dominance.** Nominated-set size versus outcome-GWAS power (Spearman rho = 0.86), motivating the pre-specified leave-eGFR-out primary analysis. (The dual-null summary and intervention-class subgroup analysis are now main Figure 2c and 2b; the nomination-stringency robustness sweep is main Figure 5a.)
 
-**Supplementary Figure S4. Exploratory directional analysis.** Restorative-direction forest (per-layer and pooled odds ratios; all CIs cross 1) with the nominated-only margin-preserving permutation results; inconclusive."""
+**Supplementary Figure S4. Exploratory directional analysis.** Restorative-direction forest (per-layer and pooled odds ratios; one interval marginally excludes 1, PREDIMED at odds ratio 0.90, 95% CI 0.82 to 0.998, and no stratum is significant after false-discovery control, minimum q = 0.41); the margin-preserving permutation results are reported in the Results and Methods; inconclusive."""
 
 ALT_TEXT = """## Figure alt text (accessibility)
 

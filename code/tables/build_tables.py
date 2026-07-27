@@ -83,7 +83,7 @@ t1 = [  # promoted from TABLE1_CANDIDATE.md (2026-06-26): cohort-paper values, s
  ["Methylome / EPIC","DRIFT2","Behavioral","Blood","62 (GSE240184; analytic; GEO 64, paper 47)","Within-person Δ","−5.8 ± 3.8 kg at 3 mo","White 89.8%, Black 6.8%, Asian 3.4%"],
  ["Methylome / 450K","Benton","Roux-en-Y gastric bypass","Subcut. adipose","15 (women)","Within-person Δ","123.9→76.2 kg (~−48 kg); BMI 47.6→29.3","Not reported (single-centre, Wellington, New Zealand)"],
  ["Metabolome / Metabolon","Bagheri / Tanriverdi","Sleeve + RYGB (bariatric)","Plasma","104 baseline (98 at 3 mo, 78 at 12 mo); 77 SG + 27 RYGB","Within-person Δ","BMI 45.6→33.1 at 12 mo (ΔBMI −12.5; ≈27% reduction); ≈19% at 3 mo","White 82.7%, African American 9.6%, Hispanic 7.7%"],
- ["Metabolome / Metabolon","By-Band-Sleeve (Corbin)","Bariatric surgery","Serum","414 (paired metabolome; Smith)","Within-person Δ","130→103 kg (~−27 kg, ~−21%)","White 86%"],
+ ["Metabolome / Metabolon","By-Band-Sleeve (Smith)","Bariatric surgery","Serum","414 (paired metabolome; Smith)","Within-person Δ","130→103 kg (~−27 kg, ~−21%)","White 86%"],
  ["Metabolome / Metabolon","DiRECT (Corbin)","Caloric restriction (diet)","Serum","261 (117 intervention + 144 control)","Within-person Δ","−10.0 kg (SD 8.0) intervention","~98% White (overall ITT)"],
 ]
 t1df = pd.DataFrame(t1, columns=T1COLS); t1df.to_csv(os.path.join(HERE,"table1.tsv"), sep="\t", index=False)

@@ -56,6 +56,6 @@ The **upstream Mendelian-randomization / colocalization pipeline** (raw GWAS/QTL
 
 ## License & citation
 
-Code released under the MIT License (see `LICENSE`). If you use this code or data, please cite the manuscript (citation to be added on publication) and this archived release (Zenodo DOI 10.5281/zenodo.20965272).
+Code released under the MIT License (see `LICENSE`). If you use this code or data, please cite the manuscript (citation to be added on publication) and this archived release (Zenodo DOI 10.5281/zenodo.20965271).
 
 > Note: `source_data/source_data_manifest.tsv` was generated for the submission package and its `package_path` / `generating_script` columns refer to that packaging and to upstream data-prep scripts (not bundled here, per Data provenance). Within this repo, use the figure/table map above.
