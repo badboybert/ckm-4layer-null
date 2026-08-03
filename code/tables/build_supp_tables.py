@@ -13,12 +13,26 @@ DT=os.path.join(ROOT,"weight-loss.omics","data","transcriptome"); DM=os.path.joi
 SD=os.path.join(H,"source_data"); FD=os.path.join(H,"figdata"); SUP=os.path.join(H,"supp"); os.makedirs(SUP,exist_ok=True)
 # S2/S6a/S6b/S7/S8b were COMPLETED + verified by the supp-completion build (SUPP_TABLE_COMPLETION_PLAN.md +
 # the 2026-06-25 workflow). This simpler script produces only partial versions, so guard against clobbering them.
-COMPLETED={"S2_nominated_features.tsv","S6a_methylome_variance_balance.tsv","S6b_proteome_instrument_balance.tsv",
+COMPLETED={"S2_nominated_features.tsv","S6b_proteome_instrument_balance.tsv",
            "S7_directional.tsv","S8b_node_bridge_matrix.tsv"}
+# Provenance the shipped tables must agree with the manuscript on. Kept here, next to the
+# code that writes them, and asserted against MANUSCRIPT.md below.
+REPO_URL="https://github.com/badboybert/ckm-4layer-null"; REPO_TAG="v1.2.2"
+CONCEPT_DOI="10.5281/zenodo.20965271"
 def w(df,name):
     if name in COMPLETED and os.path.exists(os.path.join(SUP,name)):
         print(f"  SKIP {name} (completed externally — not clobbering)"); return -1
-    df.to_csv(os.path.join(SUP,name),sep="\t",index=False); return len(df)
+    # na_rep: an empty cell in a shipped supplementary table is ambiguous; "NA" is not.
+    # Int64: pandas widens a count column to float when the column also holds NA, so counts
+    # shipped as "493.0" in the workbook and "493" in the SI -- two representations of one
+    # table disagreeing on whether a protein count carries a decimal.
+    df = df.copy()
+    for _c in df.columns:
+        if df[_c].dtype.kind == "f":
+            _nn = df[_c].dropna()
+            if len(_nn) and (_nn == _nn.round()).all():
+                df[_c] = df[_c].astype("Int64")
+    df.to_csv(os.path.join(SUP,name),sep="\t",index=False,na_rep="NA"); return len(df)
 def _copy_guard(src,name):
     dst=os.path.join(SUP,name)
     if name in COMPLETED and os.path.exists(dst): print(f"  SKIP {name} (completed externally)"); return
@@ -48,8 +62,40 @@ n2=w(s2,"S2_nominated_features.tsv")  # one row per distinct gene/metabolite (pr
 # deposited header uses nominated terminology; source CSV identifier (n_causal) left unchanged so upstream readers keep working
 s3=pd.read_csv(os.path.join(SD,"egfr_dominance.csv")).rename(columns={"n_causal":"n_nominated"}); n3=w(s3,"S3_per_outcome_counts.tsv")
 
+# S6a methylome variance balance -- GENERATED from the contrast summary, not frozen.
+# It used to be hand-assembled and carried an internal-shorthand "note" column that shipped
+# to readers; the summary is now produced by src/methylation/build_methylation_summary.py.
+_s6 = pd.read_csv(os.path.join(SD, "methylation_contrast_summary.tsv"), sep="\t")
+_magm = pd.read_csv(os.path.join(SD, "magnitude_effects.csv"))
+_magm = _magm[_magm.layer == "methylation"][["n_causal", "cliffs_delta", "ci_lo", "ci_hi"]]
+# The matched Cliff's delta belongs to the tier whose nominated count it was computed on --
+# joining on n_nominated is what makes the delta and the P in a row come from one tier.
+_s6 = _s6.merge(_magm, left_on="n_nominated", right_on="n_causal", how="left").drop(
+    columns=["n_causal"]).rename(columns={"cliffs_delta": "cliffs_delta_matched",
+                                          "ci_lo": "delta_lo", "ci_hi": "delta_hi",
+                                          "baseSD_causal": "baseSD_nominated",
+                                          "baseSD_byst": "baseSD_comparison"})
+assert _s6.cliffs_delta_matched.notna().sum() == len(_magm), \
+    "every methylome Cliff's delta must join to exactly one summary row"
+# Round the effect sizes and drop the constant draw count: gate K24 caught the unrounded
+# join dropping 16-digit values like 0.0009515033533553 onto the printed page, which is the
+# defect K24/K25 exist for -- a wide table in a rendered .docx breaks numbers mid-token.
+for _c in ("cliffs_delta_matched", "delta_lo", "delta_hi"):
+    _s6[_c] = pd.to_numeric(_s6[_c], errors="coerce").round(3)
+_ndraws = int(_s6["n_draws"].iloc[0])
+assert (_s6["n_draws"] == _ndraws).all(), "n_draws is not constant; it cannot go in the caption"
+_s6 = _s6.drop(columns=["n_draws"])
+n6a = w(_s6, "S6a_methylome_variance_balance.tsv")
+
 # S4 instrument diagnostics
-s4=pd.read_csv(os.path.join(FD,"rob_instr_summary.tsv"),sep="\t"); n4=w(s4,"S4_instrument_diagnostics.tsv")
+s4=pd.read_csv(os.path.join(FD,"rob_instr_summary.tsv"),sep="\t")
+# The upstream file carries full double precision, so the printed SI showed an F-statistic as
+# "366.6895055838813" and a percentage as "71.87666135034556" next to a bare "100" in the same
+# column. Rounded here, in the generator, so every representation prints the same figure.
+for _c, _dp in (("medF", 1), ("pctF10", 1), ("pctMulti", 1)):
+    if _c in s4.columns:
+        s4[_c] = pd.to_numeric(s4[_c], errors="coerce").round(_dp)
+n4=w(s4,"S4_instrument_diagnostics.tsv")
 
 # S5 estimand + overlap/ancestry
 t1=pd.read_csv(os.path.join(H,"table1.tsv"),sep="\t")
@@ -62,10 +108,9 @@ overlap=pd.DataFrame([
  columns=["component","sources","ancestry","overlap_note"])
 w(overlap,"S5b_source_overlap.tsv")
 
-# S6 baseline-property balance (methylome before/after + proteome F)
-# deposited headers use nominated/comparison terminology; source TSV identifiers (baseSD_causal/baseSD_byst) left unchanged so upstream readers keep working
-s6=pd.read_csv(os.path.join(SD,"methylation_contrast_summary.tsv"),sep="\t").rename(columns={"baseSD_causal":"baseSD_nominated","baseSD_byst":"baseSD_comparison"})
-n6=w(s6,"S6a_methylome_variance_balance.tsv")
+# S6b proteome instrument balance. (S6a is built above, from the contrast summary; there
+# used to be a SECOND S6a write here that silently overwrote it and dropped the matched
+# Cliff's delta columns -- the later write simply won.)
 _copy_guard(os.path.join(FD,"rob_balance.tsv"),"S6b_proteome_instrument_balance.tsv")
 
 # S7 directional (per-stratum OR + nominated-vs-null binomial)
@@ -89,6 +134,42 @@ w(s8,"S8a_crossplatform_proteins.tsv")
 if os.path.exists(os.path.join(SD,"node_bridge_matrix.tsv")):
     _copy_guard(os.path.join(SD,"node_bridge_matrix.tsv"),"S8b_node_bridge_matrix.tsv")
 
+# S7 multiplicity: ONE explicit family = the binomial tests displayed in this table.
+# The shipped q-values had been computed over 14 rows; HERITAGE was appended afterwards
+# with q = NA and nothing was recomputed, so the column disagreed with its own P column
+# (0.469 where BH over the displayed 15 gives 0.456, and so on). Recomputed here, in the
+# generator, rather than patched in the file.
+_s7p = os.path.join(SUP, "S7_directional.tsv")
+if os.path.exists(_s7p):
+    _s7 = pd.read_csv(_s7p, sep="\t")
+    _p = pd.to_numeric(_s7["binom_vs50_P"], errors="coerce")
+    _ok = _p.notna()
+    _m = int(_ok.sum())
+    _order = _p[_ok].sort_values(ascending=False).index
+    _q, _prev = {}, 1.0
+    for _rank, _idx in enumerate(_order):            # largest P first => rank m, m-1, ...
+        _prev = min(_prev, float(_p[_idx]) * _m / (_m - _rank))
+        _q[_idx] = round(_prev, 3)
+    _s7["binom_q_BH"] = [_q.get(i, "NA") for i in _s7.index]
+    _s7.to_csv(_s7p, sep="\t", index=False, na_rep="NA")
+    assert _s7["binom_q_BH"].astype(str).ne("NA").sum() == _m, \
+        "every displayed binomial test must carry a q-value"
+    print(f"  S7 q_BH recomputed over one family of {_m} displayed binomial tests "
+          f"(min q = {min(_q.values()):.3f})")
+
+# S11/S12: the Master Analysis Specification and the multiplicity table. The manuscript,
+# the Table 2 note, the STROBE-MR checklist and the S7 caption all cite these, but they
+# existed only in the repository and were never shipped in the SI or the workbook -- a
+# reference to a table the reader cannot open. Promoted here so they are generated, not
+# hand-copied, and so a missing source file fails the build.
+for _src, _name in (("MASTER_ANALYSIS_SPEC.tsv", "S11_master_analysis_spec.tsv"),
+                    ("MULTIPLICITY_TABLE.tsv",   "S12_multiplicity_table.tsv")):
+    _p = os.path.join(H, _src)
+    assert os.path.exists(_p), f"{_src} is cited by the manuscript but not present"
+    _d = pd.read_csv(_p, sep="\t")
+    _n = w(_d, _name)
+    print(f"  {_name} <- {_src} ({_n} rows)")
+
 # S9 software/versions
 import scipy
 s9=pd.DataFrame([["python",platform.python_version()],["pandas",pd.__version__],["numpy",np.__version__],
@@ -96,13 +177,23 @@ s9=pd.DataFrame([["python",platform.python_version()],["pandas",pd.__version__],
                  ["R: minfi","1.52.1"],["R: EpiDISH","2.22.0"],["R: coloc","5.2.3"],["R: TwoSampleMR","0.7.8"],
                  ["R: ggplot2","3.5.1"],["R: cowplot","1.1.3"],["R: limma","3.62.2"],["R: data.table","1.15.4"],
                  ["random seed","42 (numpy default_rng; methylation/metabolome contrast + figure engines); metabolite_mr_robust.py = seed 7"],
-                 ["code repository","[author: GitHub URL + commit/tag — to deposit]"],
-                 ["archive DOI","[author: Zenodo DOI — to deposit]"],
+                 # These were curated INTO the shipped S9 and left as placeholders HERE, so
+                 # regenerating reverted them to "[author: ... to deposit]" -- the third
+                 # generator in this project found doing it (after build_si.py and
+                 # build_tables.py). The tag is the one the manuscript names; the DOI is the
+                 # CONCEPT DOI, which resolves to the latest release and so never goes stale.
+                 ["code repository",f"{REPO_URL} ({REPO_TAG})"],
+                 ["archive DOI",CONCEPT_DOI],
                  ["OS",platform.platform()]],columns=["component","version"])
 n9=w(s9,"S9_software_versions.tsv")
+# Derive-and-assert: the version and DOI S9 reports must be the ones the manuscript claims.
+_man=open(os.path.join(H,"MANUSCRIPT.md"),encoding="utf-8").read()
+assert REPO_TAG in _man, f"S9 reports tag {REPO_TAG} but MANUSCRIPT.md does not name it"
+assert CONCEPT_DOI in _man, f"S9 reports DOI {CONCEPT_DOI} but MANUSCRIPT.md does not cite it"
+assert "to deposit" not in s9.to_csv(sep="\t"), "S9 still carries an author placeholder"
 
 n2_p=int((s2.layer=="Proteome").sum()); n2_m=int((s2.layer=="Metabolome").sum())
-print(f"S1={n1} S2={n2} ({n2_p}prot+{n2_m}metab) S3={n3} S4={n4} S5={len(t1)}+{len(overlap)} S6={n6} S7={n7} S8=7+node S9={n9}")
+print(f"S1={n1} S2={n2} ({n2_p}prot+{n2_m}metab) S3={n3} S4={n4} S5={len(t1)}+{len(overlap)} S6={n6a} S7={n7} S8=7+node S9={n9}")
 # index
 idx=f"""# Supplemental tables (S1–S9) — draft
 
@@ -110,7 +201,7 @@ All files in `supp/`. Numbers are from the same verified pipelines as the main f
 
 | # | Title | File(s) |
 |---|---|---|
-| S1 | Feature flow per layer (measured → instrumented → nominated → comparison) | `S1_feature_flow.tsv` |
+| S1 | Feature flow per layer (measured → analysis universe → nominated → comparison) | `S1_feature_flow.tsv` |
 | S2 | Genetically nominated features (proteome + metabolome): feature, nominated outcomes, min q, tier | `S2_nominated_features.tsv` ({n2} rows) |
 | S3 | Per-outcome nomination counts (eGFR dominance) | `S3_per_outcome_counts.tsv` |
 | S4 | Instrument diagnostics (median F, %F>10, %multi-signal) | `S4_instrument_diagnostics.tsv` |

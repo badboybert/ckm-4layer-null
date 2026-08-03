@@ -1,0 +1,33 @@
+{
+  "title": "Genetically nominated cardiovascular-kidney-metabolic features are not preferentially responsive to weight-loss and cardiometabolic interventions: analysis code and frozen source data",
+  "upload_type": "software",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Hsueh, Cheng-Yu",
+      "affiliation": "Department of Biomedical Sciences, College of Medicine, Chang Gung University, Taoyuan City 33302, Taiwan"
+    },
+    {
+      "name": "Chen, Ko-Ting",
+      "affiliation": "Department of Neurosurgery, Linkou Chang Gung Memorial Hospital, Taoyuan, Taiwan",
+      "orcid": "0000-0002-6795-5974"
+    },
+    {
+      "name": "Tan, Bertrand Chin-Ming",
+      "affiliation": "Department of Biomedical Sciences, College of Medicine, Chang Gung University, Taoyuan City 33302, Taiwan",
+      "orcid": "0000-0002-2218-7115"
+    }
+  ],
+  "description": "Analysis code and frozen per-figure and per-table source data for the four-layer CKM nomination-versus-response study. Every figure and table in the manuscript is regenerated from the files in source_data/ by the scripts in code/.",
+  "keywords": [
+    "Mendelian randomization",
+    "colocalization",
+    "cardiovascular-kidney-metabolic",
+    "weight loss",
+    "proteomics",
+    "transcriptomics",
+    "DNA methylation",
+    "metabolomics"
+  ],
+  "access_right": "open"
+}

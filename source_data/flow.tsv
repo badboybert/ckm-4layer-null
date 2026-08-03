@@ -1,17 +1,17 @@
 layer	stage	n
 Proteome	measured	4170
-Proteome	instrumented	1736
+Proteome	analysis universe	1736
 Proteome	nominated	85
 Proteome	comparison	1651
 Transcriptome	measured	28541
-Transcriptome	instrumented	1350
+Transcriptome	analysis universe	1350
 Transcriptome	nominated	25
 Transcriptome	comparison	1325
 Metabolome	measured	952
-Metabolome	instrumented	555
+Metabolome	analysis universe	555
 Metabolome	nominated	255
 Metabolome	comparison	300
 Methylome	measured	866091
-Methylome	instrumented	9181
+Methylome	analysis universe	9181
 Methylome	nominated	1531
 Methylome	comparison	7650

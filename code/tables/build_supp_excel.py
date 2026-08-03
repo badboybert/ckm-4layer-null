@@ -27,8 +27,15 @@ def setup_print(ws, ncol, nrow, header_text=None):
         ws.oddFooter.right.text = "Page &P of &N"
         ws.oddFooter.right.size = 8
 
+import re as _re
+_INTDOT = _re.compile(r"-?\d+(?:\.0)?")
+
 BASE = "C:/Users/Bert/Downloads/CKM papers/weight-loss.omics/4-layers null"
-TDIR = BASE + "/submission package/05_supplementary/tables"
+# SINGLE SOURCE. This read from the older package folder while build_si.py read supp/,
+# so Additional file 1 and Additional file 2 were built from two different table sets and
+# could disagree -- and did: the SI shipped the pre-A4 S7 q column while the workbook
+# shipped the recomputed one. supp/ is what build_supp_tables.py writes; read that.
+TDIR = BASE + "/supp"
 OUT = BASE + "/Supplementary_Data_1.xlsx"
 
 ORDER = [
@@ -37,13 +44,18 @@ ORDER = [
     "S6a_methylome_variance_balance", "S6b_proteome_instrument_balance",
     "S7_directional", "S8a_crossplatform_proteins", "S8b_node_bridge_matrix",
     "S9_software_versions", "S10a_cellcomp_contrast", "S10b_cellcomp_fractions",
+    # Cited by the manuscript, the Table 2 note, the STROBE-MR checklist and the S7
+    # caption, but shipped in neither the SI nor this workbook until now.
+    "S11_master_analysis_spec", "S12_multiplicity_table",
 ]
 
 CAP = {
-    "S1": "Feature flow per layer: measured features cis-instrumented, genetically nominated, and entering the comparison group, per molecular layer (per-representative-contrast sets).",
+    "S1": "Feature flow per layer: measured features, the analysis universe (nominated + comparison), the genetically nominated set and the non-nominated comparison set, per molecular layer (per-representative-contrast sets).",
     "S2": "Genetically nominated features across all four layers (n=1,875) with stable IDs (UniProt/Ensembl/CpG/HMDB), nominating CKM outcome(s) and nomination tier.",
     "S3": "Per-outcome nomination counts, showing eGFR (the only quantitative trait, best-powered GWAS) dominates the nominated set.",
     "S4": "Instrument diagnostics: median cis-instrument F, %F>10, and %multi-signal loci (proteome and metabolome).",
+    "S11": "Master analysis specification: every analysis with its layer, cohort, intervention, tissue, participant N, nominated/comparison feature counts, estimand, response metric, nomination tier, comparator rule, dependence unit, effect estimate and pre-specified/post-hoc status.",
+    "S12": "Multiplicity table: every statistical test with its family, raw P, Benjamini-Hochberg q within that family, pre-specified/post-hoc status and whether it survives FDR control.",
     "S5a": "Intervention estimand and ancestry per response cohort.",
     "S5b": "Source-overlap and ancestry audit: QTL and outcome-GWAS sources, ancestry, and overlap with the response cohorts.",
     "S6a": "Methylome baseline-variance balance and matched effect size per dataset and nomination tier (paired n, raw/variance-matched permutation P, baseline-SD balance, matched Cliff's delta).",
@@ -68,6 +80,26 @@ for fn in ORDER:
     sid = fn.split("_")[0]
     with open(TDIR + "/" + fn + ".tsv", encoding="utf-8") as f:
         rows = list(csv.reader(f, delimiter="\t"))
+    # Same integer narrowing build_si.py does when it prints these tables. Several supplementary
+    # .tsv files are frozen (build_supp_tables.py SKIPs them as completed externally) and carry
+    # counts pandas had widened to float, so the workbook printed "493.0" where the printed SI
+    # printed "493" -- two shipped representations of one table disagreeing on a protein count.
+    if len(rows) > 1:
+        ncols = max(len(r) for r in rows)
+        for j in range(ncols):
+            col = [r[j] for r in rows[1:] if j < len(r)]
+            vals = [v for v in col if v not in ("", "NA")]
+            if vals and all(_INTDOT.fullmatch(v) for v in vals) and any(v.endswith(".0") for v in vals):
+                for r in rows[1:]:
+                    if j < len(r) and _INTDOT.fullmatch(r[j] or "") and r[j].endswith(".0"):
+                        r[j] = r[j][:-2]
+        # ...and the same NA convention. A frozen .tsv can carry a literally empty field where
+        # the rest of the column says "NA"; pandas reads it as NaN so the printed SI shows
+        # "NA" while the workbook showed a blank. One convention, both representations.
+        for r in rows[1:]:
+            for j in range(len(r)):
+                if r[j] == "":
+                    r[j] = "NA"
     ws = wb.create_sheet(title=sid)
     for r in rows:
         ws.append(r)

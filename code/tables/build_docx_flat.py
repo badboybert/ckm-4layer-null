@@ -54,7 +54,8 @@ def build(md_path, out_path, landscape=False, embed_figures=True, linkify=False,
     cp.author = "Bertrand Chin-Ming Tan"; cp.last_modified_by = "Bertrand Chin-Ming Tan"
     cp.comments = ""; cp.created = datetime(2026, 7, 1); cp.modified = datetime(2026, 7, 1)
     n = doc.styles["Normal"]; n.font.name = BODY_FONT; n.font.size = Pt(BODY_PT); n.font.color.rgb = BLACK
-    pf = n.paragraph_format; pf.line_spacing_rule = WD_LINE_SPACING.ONE_POINT_FIVE; pf.space_after = Pt(6)
+    pf = n.paragraph_format; # HG, verbatim: "Use double-line spacing".
+    pf.line_spacing_rule = WD_LINE_SPACING.DOUBLE; pf.space_after = Pt(6)
 
     sect = doc.sections[0]
     if landscape:
@@ -113,7 +114,10 @@ def build(md_path, out_path, landscape=False, embed_figures=True, linkify=False,
     def add_table(rows):
         cells = [[c.strip() for c in r.strip().strip("|").split("|")] for r in rows]
         header, body = cells[0], cells[2:]
-        t = doc.add_table(rows=1, cols=len(header)); t.style = "Light Grid Accent 1"
+        t = doc.add_table(rows=1, cols=len(header))
+        # HG, verbatim: "Color and shading may not be used." The previous style
+        # ("Light Grid Accent 1") shaded the header row and banded the body.
+        t.style = "Table Grid"
         for j, hh in enumerate(header):
             p = t.rows[0].cells[j].paragraphs[0]; add_runs(p, hh)
             for run in p.runs:

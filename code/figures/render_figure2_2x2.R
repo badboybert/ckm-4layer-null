@@ -48,7 +48,11 @@ pa <- ggplot(mag2, aes(cliffs_delta, row, colour=Layer)) +
   geom_errorbarh(aes(xmin=ci_lo, xmax=ci_hi), height=0.25, linewidth=0.45) +
   geom_point(aes(shape=is.na(Layer)), size=2.0) +
   geom_point(data=subset(mag2, is.na(Layer)), shape=18, size=4.0, colour="black") +
-  annotate("label", x=-0.30, y=4.6, label="Pooled δ = −0.003\n[−0.016, +0.010]; I² = 0%",
+  # The callout sits BELOW the pooled diamond, in space made for it, not over the forest.
+  # At y=4.6 it covered the Leipzig (bariatric) row completely -- point estimate and CI
+  # both invisible -- and clipped DRIFT2, so a panel captioned "all 13 analyses" showed 12.
+  scale_y_discrete(expand=expansion(add=c(1.35, 0.6))) +
+  annotate("label", x=-0.30, y=0.35, label="Pooled δ = −0.003\n[−0.016, +0.010]; I² = 0%",
            hjust=0, vjust=0.5, size=2.5, fill="white", colour="grey20",
            label.size=0.3, label.r=unit(1.5,"pt"), lineheight=0.9) +
   scale_colour_manual(values=LAY, name="Layer", na.value="black", breaks=names(LAY), limits=names(LAY)) +
@@ -136,9 +140,9 @@ legend <- ggplot(leg_df, aes(x, 0, colour=Layer)) +
 # top margins (t=14/12) keep the bold panel letters clear of the first row label,
 # which now reaches the panel top after the in-image titles were removed.
 pa_nl <- pa + theme(legend.position="none", plot.margin=margin(t=14, r=3, b=2, l=12))
-pb_nl <- pb + theme(plot.margin=margin(t=14, r=3, b=2, l=3))
+pb_nl <- pb + theme(plot.margin=margin(t=14, r=9, b=2, l=3))
 pc_nl <- pc + theme(plot.margin=margin(t=12, r=3, b=2, l=3))
-pd_nl <- pd + theme(plot.margin=margin(t=12, r=3, b=2, l=3))
+pd_nl <- pd + theme(plot.margin=margin(t=12, r=9, b=2, l=3))
 top <- plot_grid(pa_nl, pb_nl, ncol=2, rel_widths=c(1.06, 1),
                  labels=c("a","b"), label_fontface="bold", label_size=13)
 bot <- plot_grid(pc_nl, pd_nl, ncol=2, rel_widths=c(0.9, 1.4),

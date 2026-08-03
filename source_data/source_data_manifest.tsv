@@ -1,6 +1,6 @@
 display_item	panel	source_file	generating_script	package_path	notes
-Figure 1	a (schematic)	(none)	Figure_1a_schematic.png	03_main_figures/Figure_1a_schematic.png	Adopted enhanced study-design schematic (raster; embedded panel == this standalone). No underlying data table.
-Figure 1	b (feature flow)	flow.tsv	figCDEF_data.py	06_source_data/flow.tsv	Per-layer measured/instrumented/nominated/comparison counts.
+Figure 1	a (schematic)	(none)	build_fig1a.py	03_main_figures/Figure_1a_schematic.png	Adopted enhanced study-design schematic (raster; embedded panel == this standalone). No underlying data table.
+Figure 1	b (feature flow)	flow.tsv	figCDEF_data.py	06_source_data/flow.tsv	Per-layer measured / analysis universe / nominated / comparison counts. The analysis-universe row is nominated + comparison by construction, i.e. features both cis-instrumented and measured in the response dataset.
 Figure 1	c (calibration)	calibration.tsv	figCDEF_data.py	06_source_data/calibration.tsv	Canonical positive-control recovery (PCSK9/APOB/IL6R/GCKR).
 Figure 2	a (forest)	magnitude_effects.csv	figCDEF_data.py	06_source_data/magnitude_effects.csv	Cliff's delta + bootstrap CI for the 13 magnitude analyses (forest + pooled RE diamond).
 Figure 2	b (intervention subgroup)	meta_subgroup.tsv	figCDEF_data.py	06_source_data/meta_subgroup.tsv	Random-effects pooled delta per intervention class (k>=2 pooled; k=1 shown as points, not pooled).

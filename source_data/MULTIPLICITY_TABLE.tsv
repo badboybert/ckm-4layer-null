@@ -43,4 +43,4 @@ D2	D — methylome variance/enrichment	Baseline-SD lower in nominated CpGs, Mann
 D3	D — methylome variance/enrichment	Within-island baseline variance, nominated vs comparison, Mann–Whitney	0.24	0.24	Post-hoc (confound characterization)	No
 E1	E — node concordance	Overall cross-layer restorative concordance (45/84=54%), within-node permutation	0.29	0.29	Secondary	No
 E2	E — node concordance	Methylome-excluded stratum (13/17=76%), within-node permutation	0.05	0.10	Secondary	No
-F1	F — continuous secondary	Genetic-evidence strength vs response magnitude, Spearman (proteome)	0.31	0.31	Post-hoc (continuous)	No
+F1	F — continuous secondary	Genetic-evidence strength vs response magnitude, Spearman (proteome)	0.32	0.32	Post-hoc (continuous)	No

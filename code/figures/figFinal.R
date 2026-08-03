@@ -19,14 +19,20 @@ sch <- ggdraw() + draw_grob(rasterGrob(img, interpolate=TRUE, width=unit(1,"npc"
 
 ## (b) feature flow
 fl <- read.delim(file.path(FD,"flow.tsv")); fl$layer<-factor(fl$layer, levels=names(LAY))
-fl$stage <- factor(fl$stage, levels=c("comparison","nominated","instrumented","measured"))
+fl$stage <- factor(fl$stage, levels=c("comparison","nominated","analysis universe","measured"))
 b <- ggplot(fl, aes(n, stage, colour=layer)) +
   geom_segment(aes(x=1, xend=n, yend=stage), linewidth=0.5) + geom_point(size=2.4) +
   geom_text(aes(label=comma(n)), hjust=-0.22, size=2.7, colour="grey20") +
   facet_wrap(~layer, ncol=4, scales="free_x") +
   scale_colour_manual(values=LAY, guide="none") + scale_x_log10(expand=expansion(mult=c(0.04,0.6)), labels=scales::label_log()) +
   labs(x="features (log)", y=NULL) +
-  theme_publication_ckm(legend_position="none") + BUMP + theme(axis.text.x=element_text(size=7.5))
+  # free_x with four log panels put the LAST tick of one panel against the FIRST of the
+  # next: "10^7" and "10^0" overprinted at the transcriptome/metabolome boundary. Fewer
+  # breaks plus real gutters between panels; the labels are read per panel, not compared
+  # across them, so nothing is lost by thinning them.
+  theme_publication_ckm(legend_position="none") + BUMP +
+  scale_x_log10(expand=expansion(mult=c(0.04,0.62)), labels=scales::label_log(), n.breaks=3) +
+  theme(axis.text.x=element_text(size=7.5), panel.spacing.x=unit(7,"pt"))
 
 ## (c) calibration
 cal <- read.delim(file.path(FD,"calibration.tsv")); cal$lab<-paste0(cal$gene," · ",cal$outcome)

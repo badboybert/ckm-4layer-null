@@ -12,7 +12,7 @@ BUMP <- theme(plot.title=element_text(size=11), axis.title=element_text(size=10)
 ## ---- C: feature-flow funnel ----
 fl <- read.delim(file.path(FD,"flow.tsv"))
 fl$layer <- factor(fl$layer, levels=names(LAY))
-fl$stage <- factor(fl$stage, levels=c("comparison","nominated","instrumented","measured"))
+fl$stage <- factor(fl$stage, levels=c("comparison","nominated","analysis universe","measured"))
 C <- ggplot(fl, aes(n, stage, colour=layer)) +
   geom_segment(aes(x=1, xend=n, yend=stage), linewidth=0.5) +
   geom_point(size=2.6) +
@@ -20,7 +20,7 @@ C <- ggplot(fl, aes(n, stage, colour=layer)) +
   facet_wrap(~layer, ncol=2, scales="free_x") +
   scale_colour_manual(values=LAY, guide="none") +
   scale_x_log10(expand=expansion(mult=c(0.04,0.55))) +
-  labs(title="Feature flow per layer: measured → instrumented → nominated / comparison",
+  labs(title="Feature flow per layer: measured → analysis universe → nominated / comparison",
        x="features (log scale)", y=NULL) +
   theme_publication_ckm(legend_position="none") + BUMP
 ggsave(file.path(OUT,"FigC_featureflow.pdf"), C, width=180, height=110, units="mm", device=cairo_pdf)

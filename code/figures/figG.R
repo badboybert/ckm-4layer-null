@@ -21,7 +21,9 @@ a <- ggplot(st, aes(perm_p, tier, colour=Layer)) +
   geom_vline(xintercept=0.05, linetype="dashed", colour="grey45", linewidth=0.3) +
   geom_point(size=2.4) +
   scale_colour_manual(values=LAY, name="Layer", breaks=names(LAY)) +
-  scale_x_continuous(limits=c(0,1), breaks=c(0.05,0.5,1)) +
+  # 0.05 and 0.50 sat close enough on this panel width to print as "0.050.50". 0.05 is the
+  # threshold the shaded band marks, so it stays; the midpoint carries no meaning here.
+  scale_x_continuous(limits=c(0,1), breaks=c(0.05,1), labels=c("0.05","1.00")) +
   labs(x="nominated-vs-comparison permutation P", y=NULL) +
   theme_publication_ckm(legend_position="right") + BUMP +
   theme(legend.key.size=unit(8,"pt"), plot.margin=margin(14, 5.5, 5.5, 5.5))

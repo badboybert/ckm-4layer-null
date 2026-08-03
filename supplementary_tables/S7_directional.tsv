@@ -1,16 +1,16 @@
 stratum	k_nominated	n_nominated	nominated_pct	k_comparison	n_comparison	comparison_pct	OR	OR_lo	OR_hi	binom_vs50_P	fisher_P	binom_q_BH	test_type
-Proteome Olink coloc	14	20	70	NA	NA	49	2.39	0.91	6.27	0.115	0.076	0.469	one-group vs 0.5
-Proteome Olink MR	38	74	51	493	993	50	1.07	0.67	1.72	0.908	0.777	1.0	two-group OR
-Proteome SomaScan MR	48	84	57	525	1121	47	1.51	0.97	2.37	0.23	0.071	0.493	two-group OR
-Transcriptome liver MR	24	56	43	613	1266	48	0.8	0.47	1.37	0.35	0.416	0.656	two-group OR
+Proteome Olink coloc	14	20	70	NA	NA	49	2.39	0.91	6.27	0.115	0.076	0.456	one-group vs 0.5
+Proteome Olink MR	38	74	51	493.0	993.0	50	1.07	0.67	1.72	0.908	0.777	1.0	two-group OR
+Proteome SomaScan MR	48	84	57	525.0	1121.0	47	1.51	0.97	2.37	0.23	0.071	0.456	two-group OR
+Transcriptome liver MR	24	56	43	613.0	1266.0	48	0.8	0.47	1.37	0.35	0.416	0.583	two-group OR
 Transcriptome liver coloc	12	25	48	NA	NA	48	0.99	0.45	2.19	1.0	0.985	1.0	one-group vs 0.5
-Metabolome Bagheri (bariatric)	86	164	52	NA	NA	44	1.41	0.91	2.18	0.585	0.151	0.806	one-group vs 0.5
+Metabolome Bagheri (bariatric)	86	164	52	NA	NA	44	1.41	0.91	2.18	0.585	0.151	0.739	one-group vs 0.5
 Metabolome BBS (bariatric)	128	255	50	NA	NA	46	1.19	0.85	1.67	1.0	0.306	1.0	one-group vs 0.5
-Metabolome DiRECT (diet)	93	207	45	NA	NA	46	0.96	0.66	1.41	0.164	0.923	0.492	one-group vs 0.5
-Methylome DIRECT-PLUS	796	1531	52	NA	NA	50	1.08	0.97	1.19	0.125	0.146	0.469	one-group vs 0.5
+Metabolome DiRECT (diet)	93	207	45	NA	NA	46	0.96	0.66	1.41	0.164	0.923	0.456	one-group vs 0.5
+Methylome DIRECT-PLUS	796	1531	52	NA	NA	50	1.08	0.97	1.19	0.125	0.146	0.456	one-group vs 0.5
 Methylome PREDIMED	779	1639	48	NA	NA	50	0.9	0.82	1.0	0.048	0.044	0.405	one-group vs 0.5
-Methylome Leipzig	776	1530	51	NA	NA	50	1.03	0.93	1.14	0.591	0.544	0.806	one-group vs 0.5
+Methylome Leipzig	776	1530	51	NA	NA	50	1.03	0.93	1.14	0.591	0.544	0.739	one-group vs 0.5
 Methylome Benton(adipose)	721	1518	47	NA	NA	50	0.9	0.82	1.0	0.054	0.052	0.405	one-group vs 0.5
-Methylome DRIFT2	763	1503	51	NA	NA	50	1.03	0.93	1.14	0.57	0.561	0.806	one-group vs 0.5
-Proteome EMPEROR (SGLT2i, MR)	40	69	58	NA	NA	50	NA	NA	NA	0.228	0.262	0.493	one-group vs 0.5
-Proteome HERITAGE (exercise)	22	36	61	92	188	49	1.64	0.79	3.40	0.243	0.205	NA	two-group OR (OR-Wald P=0.18)
+Methylome DRIFT2	763	1503	51	NA	NA	50	1.03	0.93	1.14	0.57	0.561	0.739	one-group vs 0.5
+Proteome EMPEROR (SGLT2i, MR)	40	69	58	NA	NA	50	NA	NA	NA	0.228	0.262	0.456	one-group vs 0.5
+Proteome HERITAGE (exercise)	22	36	61	92.0	188.0	49	1.64	0.79	3.4	0.243	0.205	0.456	two-group OR (OR-Wald P=0.18)
