@@ -204,17 +204,30 @@ s9=pd.DataFrame([["python",platform.python_version()],["pandas",pd.__version__],
                  ["OS",platform.platform()]],columns=["component","version"])
 n9=w(s9,"S9_software_versions.tsv")
 # Derive-and-assert: the version and DOI S9 reports must be the ones the manuscript claims.
-_man=open(os.path.join(H,"MANUSCRIPT.md"),encoding="utf-8").read()
+# The ARCHIVE does not ship MANUSCRIPT.md (it deposits code and data, not the paper), and this
+# script sits at code/tables/ there, so `H` holds no manuscript. Reading it unconditionally
+# raised FileNotFoundError on every archived checkout -- which it did BEFORE the tag was
+# derived too, so the deposited generator has never been runnable standalone. The
+# manuscript-agreement checks are a WORKING-TREE control; when the manuscript is not
+# co-located there is nothing to disagree with, so they are skipped rather than fatal.
+_manp=os.path.join(H,"MANUSCRIPT.md")
+if not os.path.exists(_manp):
+    print("  NOTE: MANUSCRIPT.md not co-located (archived checkout); "
+          "skipping the manuscript-agreement checks")
+    _man=None
+else:
+    _man=open(_manp,encoding="utf-8").read()
 # Read the tag the manuscript actually claims. The old `assert REPO_TAG in _man` compared a
 # hand-maintained literal against the file it should have come from; deriving it removes the
 # duplicate. The check that replaces it is STRONGER and cannot be satisfied by a stale copy:
 # the manuscript must name exactly ONE version, so a leftover mention of a superseded tag is a
 # build failure rather than something a substring test happily matches.
-import re as _re
-_tags=sorted(set(_re.findall(r"v\d+\.\d+(?:\.\d+)?", _man)))
-assert len(_tags)==1, f"MANUSCRIPT.md names {len(_tags)} version tags {_tags}; it must name exactly one"
-REPO_TAG=_tags[0]
-assert CONCEPT_DOI in _man, f"S9 reports DOI {CONCEPT_DOI} but MANUSCRIPT.md does not cite it"
+if _man is not None:
+    import re as _re
+    _tags=sorted(set(_re.findall(r"v\d+\.\d+(?:\.\d+)?", _man)))
+    assert len(_tags)==1, f"MANUSCRIPT.md names {len(_tags)} version tags {_tags}; it must name exactly one"
+    REPO_TAG=_tags[0]
+assert _man is None or CONCEPT_DOI in _man, f"S9 reports DOI {CONCEPT_DOI} but MANUSCRIPT.md does not cite it"
 assert "to deposit" not in s9.to_csv(sep="\t"), "S9 still carries an author placeholder"
 
 n2_p=int((s2.layer=="Proteome").sum()); n2_m=int((s2.layer=="Metabolome").sum())
