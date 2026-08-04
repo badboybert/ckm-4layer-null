@@ -17,7 +17,10 @@ COMPLETED={"S2_nominated_features.tsv","S6b_proteome_instrument_balance.tsv",
            "S7_directional.tsv","S8b_node_bridge_matrix.tsv"}
 # Provenance the shipped tables must agree with the manuscript on. Kept here, next to the
 # code that writes them, and asserted against MANUSCRIPT.md below.
-REPO_URL="https://github.com/badboybert/ckm-4layer-null"; REPO_TAG="v1.2.2"
+REPO_URL="https://github.com/badboybert/ckm-4layer-null"
+# REPO_TAG is asserted against MANUSCRIPT.md below but is NOT written into S9 -- see the
+# "code repository" row. The manuscript is the single place that names a version.
+REPO_TAG="v1.2.3"
 CONCEPT_DOI="10.5281/zenodo.20965271"
 def w(df,name):
     if name in COMPLETED and os.path.exists(os.path.join(SUP,name)):
@@ -82,6 +85,17 @@ assert _s6.cliffs_delta_matched.notna().sum() == len(_magm), \
 # defect K24/K25 exist for -- a wide table in a rendered .docx breaks numbers mid-token.
 for _c in ("cliffs_delta_matched", "delta_lo", "delta_hi"):
     _s6[_c] = pd.to_numeric(_s6[_c], errors="coerce").round(3)
+# The engine now emits the permutation P columns at FULL precision (%.6g) so that every
+# consumer rounds the value itself rather than a 3-s.f. derivative -- Table 2's "%.2f" was
+# running on 0.565/0.805 and the printed last digit was being decided by the intermediate.
+# S6a is a READER-FACING table, so it rounds here, ONCE, to three significant figures.
+def _sig3(x):
+    v = pd.to_numeric(x, errors="coerce")
+    return v.map(lambda z: z if pd.isna(z) else float(f"{z:.3g}"))
+
+
+for _c in ("raw_perm_p", "matched_perm_p", "matched_perm_p_q25", "matched_perm_p_q75"):
+    _s6[_c] = _sig3(_s6[_c])
 _ndraws = int(_s6["n_draws"].iloc[0])
 assert (_s6["n_draws"] == _ndraws).all(), "n_draws is not constant; it cannot go in the caption"
 _s6 = _s6.drop(columns=["n_draws"])
@@ -182,7 +196,7 @@ s9=pd.DataFrame([["python",platform.python_version()],["pandas",pd.__version__],
                  # generator in this project found doing it (after build_si.py and
                  # build_tables.py). The tag is the one the manuscript names; the DOI is the
                  # CONCEPT DOI, which resolves to the latest release and so never goes stale.
-                 ["code repository",f"{REPO_URL} ({REPO_TAG})"],
+                 ["code repository",REPO_URL],
                  ["archive DOI",CONCEPT_DOI],
                  ["OS",platform.platform()]],columns=["component","version"])
 n9=w(s9,"S9_software_versions.tsv")

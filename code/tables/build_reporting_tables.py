@@ -158,12 +158,127 @@ concordance permutations. F = 1 continuous secondary. D2's raw P is the most ext
 the 'Yes' verdict is robust because the largest range value (4×10⁻³) also gives q<0.05.
 
 """
-# Recompute family-A (magnitude) BH q from current P values (methylome P now at the mr_sig tier; pure-python BH within family).
-_A=[i for i,r in enumerate(mult_rows) if r[1].startswith("A —")]
-_ps=sorted((float(mult_rows[i][3]),i) for i in _A); _n=len(_ps); _run=1.0; _q={}
-for _k in range(_n-1,-1,-1):
-    _run=min(_run, _ps[_k][0]*_n/(_k+1)); _q[_ps[_k][1]]=min(_run,1.0)
-for _i in _A: mult_rows[_i][4]=f"{_q[_i]:.3g}"
+# ---------------------------------------------------------------------------------------
+# DERIVE the values that were transcribed. This module imports only `os` and every row above
+# is a string literal, so when the methylome was recomputed on 2026-08-03 the build RAN and
+# faithfully reproduced the PRE-FIX numbers -- S11/S12 shipped one vintage while Table 2 and
+# S6a shipped another, and S12's BH q was computed on top of the stale P. Same defect for the
+# Spearman: the same statistic was typed twice, at the S2 row and at F1, and the v1.2.3 fix
+# corrected only F1, so S11 shipped P=0.31 against the manuscript's 0.32.
+# Everything below is read from the file that generates it, and asserted.
+def _canon(*p):
+    return os.path.join(H, *p)
+
+
+def _methylome_perm(tier):
+    """{dataset: matched_perm_p} at one tier, from the engine's own output."""
+    rows = [l.split("\t") for l in
+            open(_canon("source_data", "methylation_contrast_summary.tsv"),
+                 encoding="utf-8").read().splitlines() if l.strip()]
+    hdr, body = rows[0], rows[1:]
+    di, ti, pi = hdr.index("dataset"), hdr.index("tier"), hdr.index("matched_perm_p")
+    out = {r[di]: r[pi] for r in body if r[ti] == tier}
+    assert len(out) == 5, f"expected 5 cohorts at tier {tier}, got {sorted(out)}"
+    return out
+
+
+def _spearman():
+    """The continuous-evidence Spearman, parsed from the captured run of
+    src/proteome/continuous_test.py rather than typed. The manuscript's row is Track B
+    deCODE/DiRECT on the leave-eGFR-out (non-eGFR) set."""
+    import re
+    txt = open(os.path.join(os.path.dirname(H), "results",
+                            "proteome_continuous_test.txt"), encoding="utf-8").read()
+    m = re.search(r"\[Track B deCODE/DiRECT \(non-eGFR\)\][^\n]*?raw rho=([-+][\d.]+) "
+                  r"p=([\d.]+)", txt)
+    assert m, "could not parse the Track B (non-eGFR) Spearman out of the captured run"
+    return float(m.group(1)), float(m.group(2))
+
+
+_SMR = _methylome_perm("smr_primary")            # the tier Table 2 displays
+_MRS = _methylome_perm("mr_sig")                 # the broader tier, used by C7
+_RHO, _P_RHO = _spearman()
+
+# A9-A13: the five methylome magnitude tests. They were labelled "(mr_sig)" while carrying the
+# smr_primary delta, which is the mislabel Table 2's note had; the tier is now stated correctly
+# and the P comes from that tier.
+for _id, _ds in [("A9", "Benton"), ("A10", "DIRECT-PLUS"), ("A11", "DRIFT2"),
+                 ("A12", "Leipzig"), ("A13", "PREDIMED")]:
+    _r = next(r for r in mult_rows if r[0] == _id)
+    _r[3] = _SMR[_ds]
+    _r[2] = _r[2].replace("variance-matched, mr_sig", "variance-matched, smr_primary") \
+                 .replace("(mr_sig)", "(smr_primary)")
+assert not any("mr_sig" in r[2] for r in mult_rows if r[0].startswith("A1") or r[0] == "A9"), \
+    "a family-A methylome row still names the mr_sig tier"
+
+# C6/C7: the two methylome stringency tiers. These carried 0.22 and 0.07 -- the v1.0 values,
+# the same stale pair that was drawing Figure 5a clear of a threshold one of them does not clear.
+next(r for r in mult_rows if r[0] == "C6")[3] = _SMR["DIRECT-PLUS"]
+next(r for r in mult_rows if r[0] == "C7")[3] = _MRS["DIRECT-PLUS"]
+
+# The Spearman, on BOTH surfaces it appears on, from one parse.
+_RHO_TXT = f"ρ={_RHO:+.2f}".replace("+", "+").replace("-", "−")
+for _row in spec_rows:
+    for _j, _c in enumerate(_row):
+        if isinstance(_c, str) and _c.startswith("ρ=") and "Spearman" not in _c:
+            _row[_j] = f"{_RHO_TXT}, P={_P_RHO:.2f}"
+next(r for r in mult_rows if r[0] == "F1")[3] = f"{_P_RHO:.2f}"
+
+# M9-M13: the methylome rows of the master spec quote delta and P. Read them out of the table
+# the manuscript actually prints, so the two cannot disagree.
+_t2 = [l.split("\t") for l in open(_canon("table2.tsv"), encoding="utf-8").read().splitlines()
+       if l.strip()]
+_t2h, _t2b = _t2[0], _t2[1:]
+_ai, _di, _pi = (_t2h.index("Analysis"), _t2h.index("Cliff's δ (95% CI)"),
+                 _t2h.index("Permutation P"))
+_T2 = {r[_ai].split(" (")[0]: (r[_di], r[_pi]) for r in _t2b}
+for _id, _ds in [("M9", "Benton"), ("M10", "DIRECT-PLUS"), ("M11", "DRIFT2"),
+                 ("M12", "Leipzig"), ("M13", "PREDIMED")]:
+    _r = next(r for r in spec_rows if r[0] == _id)
+    _d, _p = _T2[_ds]
+    for _j, _c in enumerate(_r):
+        if isinstance(_c, str) and _c.startswith("δ="):
+            _r[_j] = f"δ={_d.replace(' [', ' [').replace(', ', ',')}; P={_p} (smr_primary)"
+
+# Recompute BH q WITHIN each family from the current P values. Family C was hardcoded, so its
+# q was computed on top of the two stale methylome P above.
+def _bh(prefix):
+    idx = [i for i, r in enumerate(mult_rows) if r[1].startswith(prefix)]
+    ps = sorted((float(mult_rows[i][3]), i) for i in idx)
+    n, run, q = len(ps), 1.0, {}
+    for k in range(n - 1, -1, -1):
+        run = min(run, ps[k][0] * n / (k + 1))
+        q[ps[k][1]] = min(run, 1.0)
+    for i in idx:
+        mult_rows[i][4] = f"{q[i]:.3g}"
+
+
+_bh("A —")
+_bh("C —")
+
+# S1, the synthesis row, quotes the random-effects pool. It still read the pre-fix
+# "δ=−0.003 [−0.016,+0.010]" after the methylome re-derivation moved five of the thirteen
+# effect sizes. Read it from the file pooled_delta.py writes.
+_pl = [l.split("\t") for l in open(_canon("source_data", "pooled_delta.tsv"),
+                                   encoding="utf-8").read().splitlines() if l.strip()]
+_plh, _plv = _pl[0], _pl[1]
+_pool = dict(zip(_plh, _plv))
+_S1 = next(r for r in spec_rows if r[0] == "S1")
+for _j, _c in enumerate(_S1):
+    if isinstance(_c, str) and _c.startswith("pooled δ="):
+        _S1[_j] = ("pooled δ={:+.3f} [{:+.3f},{:+.3f}]; I²={:.0f}%; τ²≈0"
+                   .format(float(_pool["pooled_delta"]), float(_pool["ci_lo"]),
+                           float(_pool["ci_hi"]), float(_pool["I2_pct"]))
+                   .replace("-", "−"))
+assert any(isinstance(c, str) and c.startswith("pooled δ=+0.001") for c in _S1), \
+    "the S1 synthesis row did not pick up the derived pooled estimate"
+
+# The spec table is written at line 79, BEFORE this block runs, so its rows must be re-emitted
+# now that they are derived. Caught because the Spearman cell still read P=0.31 after the first
+# run of this fix -- an edit applied after the write is an edit that never shipped.
+write_md_tsv("MASTER_ANALYSIS_SPEC", spec_header, spec_rows, spec_preamble)
+assert not any(isinstance(c, str) and "P=0.31" in c for r in spec_rows for c in r), \
+    "the superseded Spearman P=0.31 is still in the master spec"
 write_md_tsv("MULTIPLICITY_TABLE", mult_header, mult_rows, mult_preamble)
 print("wrote MASTER_ANALYSIS_SPEC.{md,tsv} + MULTIPLICITY_TABLE.{md,tsv}")
 print(f"spec rows={len(spec_rows)} multiplicity rows={len(mult_rows)}")

@@ -52,13 +52,13 @@ ORDER = [
 CAP = {
     "S1": "Feature flow per layer: measured features, the analysis universe (nominated + comparison), the genetically nominated set and the non-nominated comparison set, per molecular layer (per-representative-contrast sets).",
     "S2": "Genetically nominated features across all four layers (n=1,875) with stable IDs (UniProt/Ensembl/CpG/HMDB), nominating CKM outcome(s) and nomination tier.",
-    "S3": "Per-outcome nomination counts, showing eGFR (the only quantitative trait, best-powered GWAS) dominates the nominated set.",
+    "S3": "Per-outcome nomination counts for the METABOLOME (representative of every layer), showing eGFR (the only quantitative trait, best-powered GWAS) dominates the nominated set.",
     "S4": "Instrument diagnostics: median cis-instrument F, %F>10, and %multi-signal loci (proteome and metabolome).",
     "S11": "Master analysis specification: every analysis with its layer, cohort, intervention, tissue, participant N, nominated/comparison feature counts, estimand, response metric, nomination tier, comparator rule, dependence unit, effect estimate and pre-specified/post-hoc status.",
     "S12": "Multiplicity table: every statistical test with its family, raw P, Benjamini-Hochberg q within that family, pre-specified/post-hoc status and whether it survives FDR control.",
     "S5a": "Intervention estimand and ancestry per response cohort.",
     "S5b": "Source-overlap and ancestry audit: QTL and outcome-GWAS sources, ancestry, and overlap with the response cohorts.",
-    "S6a": "Methylome baseline-variance balance and matched effect size per dataset and nomination tier (paired n, raw/variance-matched permutation P, baseline-SD balance, matched Cliff's delta).",
+    "S6a": "Methylome baseline-variance balance and matched effect size per dataset and nomination tier (paired n, raw/variance-matched permutation P, baseline-SD balance, matched Cliff's δ).",
     "S6b": "Proteome instrument-strength balance: per-instrument cis-F for nominated vs comparison proteins with SMD and Kolmogorov-Smirnov statistics and UniProt/gene IDs.",
     "S7": "Restorative-direction (directional) results per stratum: counts, odds ratio with 95% CI, exact binomial and Fisher P, within-family BH q (incl. EMPEROR and HERITAGE).",
     "S8a": "Cross-platform nominated proteins (Olink/UKB-PPP and SomaScan/deCODE) and whether each responded preferentially.",
@@ -133,7 +133,7 @@ setup_print(index, 5, index.max_row, header_text="Supplementary Data 1 — Index
 p = wb.properties
 p.creator = "Bertrand Chin-Ming Tan"
 p.lastModifiedBy = "Bertrand Chin-Ming Tan"
-p.title = "Supplementary Data 1 - Supplementary Tables S1-S10"
+p.title = "Supplementary Data 1 - Supplementary Tables %s-%s" % (ORDER[0].split("_")[0], ORDER[-1].split("_")[0])
 p.description = ""
 p.keywords = ""
 wb.save(OUT)

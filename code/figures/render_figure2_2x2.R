@@ -91,9 +91,12 @@ pc <- ggplot(dn, aes(cliffs_delta, logOR, colour=Layer)) +
   geom_vline(xintercept=0, linetype="dashed", colour="grey50", linewidth=0.3) +
   geom_hline(yintercept=0, linetype="dashed", colour="grey50", linewidth=0.3) +
   geom_point(size=2.4) +
-  annotate("segment", x=meth_pt$cliffs_delta, y=meth_pt$logOR, xend=0.0, yend=0.44,
+  # The leader used to end at (0.0, 0.44), which is 20 px from the SomaScan/DiRECT proteome
+  # marker at (-0.004, +0.412) -- inside its own radius, so the line read as a connector
+  # between a proteome and a methylome analysis. Routed to the empty upper-right instead.
+  annotate("segment", x=meth_pt$cliffs_delta, y=meth_pt$logOR, xend=0.09, yend=0.29,
            colour="grey55", linewidth=0.3) +
-  annotate("text", x=0.0, y=0.49, label="DIRECT-PLUS\n(variance; Fig 4)",
+  annotate("text", x=0.09, y=0.36, label="DIRECT-PLUS\n(variance; Fig 4)",
            hjust=0.5, vjust=0.5, size=2.2, colour="grey30", lineheight=0.9) +
   scale_colour_manual(values=LAY, name="Layer", breaks=names(LAY), limits=names(LAY), na.value="black", guide="none") +
   scale_x_continuous(limits=c(-0.14, 0.15)) +

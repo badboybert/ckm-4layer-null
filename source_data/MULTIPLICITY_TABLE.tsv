@@ -1,17 +1,17 @@
 Test ID	Family	Description	Raw P	BH q (within family)	Pre-specified / post-hoc	Significant after FDR? (q<0.05)
-A1	A — magnitude (13)	Olink/BBS bariatric, plasma proteome, Cliff's δ perm	0.59	0.816	Pre-specified (primary)	No
-A2	A — magnitude (13)	Olink/EMPEROR SGLT2i, plasma proteome	0.72	0.851	Pre-specified (primary)	No
-A3	A — magnitude (13)	SomaScan/DiRECT diet, plasma proteome (leave-eGFR-out)	0.49	0.816	Pre-specified (primary)	No
-A4	A — magnitude (13)	Adipose CR (GSE84046) transcriptome (leave-eGFR-out)	0.41	0.816	Pre-specified (primary)	No
+A1	A — magnitude (13)	Olink/BBS bariatric, plasma proteome, Cliff's δ perm	0.59	0.878	Pre-specified (primary)	No
+A2	A — magnitude (13)	Olink/EMPEROR SGLT2i, plasma proteome	0.72	0.878	Pre-specified (primary)	No
+A3	A — magnitude (13)	SomaScan/DiRECT diet, plasma proteome (leave-eGFR-out)	0.49	0.878	Pre-specified (primary)	No
+A4	A — magnitude (13)	Adipose CR (GSE84046) transcriptome (leave-eGFR-out)	0.41	0.878	Pre-specified (primary)	No
 A5	A — magnitude (13)	Liver (diet+bariatric) transcriptome (coloc-gated)	0.81	0.878	Pre-specified (primary)	No
 A6	A — magnitude (13)	BBS bariatric, serum metabolome	0.98	0.98	Pre-specified (primary)	No
-A7	A — magnitude (13)	Bagheri bariatric, plasma metabolome (leave-eGFR-out)	0.56	0.816	Pre-specified (primary)	No
+A7	A — magnitude (13)	Bagheri bariatric, plasma metabolome (leave-eGFR-out)	0.56	0.878	Pre-specified (primary)	No
 A8	A — magnitude (13)	DiRECT diet, serum metabolome (leave-eGFR-out trend)	0.074	0.481	Pre-specified (primary)	No
-A9	A — magnitude (13)	Benton (RYGB) adipose methylome (variance-matched, mr_sig)	0.628	0.816	Pre-specified (primary)	No
-A10	A — magnitude (13)	DIRECT-PLUS diet, blood methylome (variance-matched, mr_sig)	0.0675	0.481	Pre-specified (primary)	No
-A11	A — magnitude (13)	DRIFT2 behavioral, blood methylome (mr_sig)	0.58	0.816	Pre-specified (primary)	No
-A12	A — magnitude (13)	Leipzig bariatric, blood methylome (mr_sig)	0.176	0.763	Pre-specified (primary)	No
-A13	A — magnitude (13)	PREDIMED diet, blood methylome (mr_sig)	0.282	0.816	Pre-specified (primary)	No
+A9	A — magnitude (13)	Benton (RYGB) adipose methylome (variance-matched, smr_primary)	0.565217	0.878	Pre-specified (primary)	No
+A10	A — magnitude (13)	DIRECT-PLUS diet, blood methylome (variance-matched, smr_primary)	0.0652174	0.481	Pre-specified (primary)	No
+A11	A — magnitude (13)	DRIFT2 behavioral, blood methylome (smr_primary)	0.804598	0.878	Pre-specified (primary)	No
+A12	A — magnitude (13)	Leipzig bariatric, blood methylome (smr_primary)	0.627186	0.878	Pre-specified (primary)	No
+A13	A — magnitude (13)	PREDIMED diet, blood methylome (smr_primary)	0.625687	0.878	Pre-specified (primary)	No
 B1	B — directional	Proteome Olink coloc-grade, restorative fraction vs 0.5 (binomial)	0.115	0.3125	Secondary, exploratory	No
 B2	B — directional	Proteome Olink MR-tier, binomial vs 0.5	0.908	1.0	Secondary, exploratory	No
 B3	B — directional	Proteome SomaScan MR-tier, binomial vs 0.5	0.23	0.4313	Secondary, exploratory	No
@@ -27,17 +27,17 @@ B12	B — directional	Methylome Benton (adipose), binomial vs 0.5	0.054	0.3125	S
 B13	B — directional	Methylome DRIFT2, binomial vs 0.5	0.57	0.7388	Secondary, exploratory	No
 B14	B — directional	Proteome SomaScan margin-preserving permutation null (MANUSCRIPT.md, directional analysis)	0.12	0.3125	Post-hoc (peer review)	No
 B15	B — directional	Proteome Olink one-group margin-preserving permutation null (MANUSCRIPT.md, directional analysis)	0.12	0.3125	Post-hoc (peer review)	No
-C1	C — stringency tiers	Proteome coloc-grade tier (n=20)	0.59	0.8678	Pre-specified (sensitivity)	No
-C2	C — stringency tiers	Proteome MR tier (n=78)	0.49	0.8678	Pre-specified (sensitivity)	No
+C1	C — stringency tiers	Proteome coloc-grade tier (n=20)	0.59	0.868	Pre-specified (sensitivity)	No
+C2	C — stringency tiers	Proteome MR tier (n=78)	0.49	0.868	Pre-specified (sensitivity)	No
 C3	C — stringency tiers	Transcriptome coloc-gated (n=25)	0.81	0.891	Pre-specified (sensitivity)	No
-C4	C — stringency tiers	Transcriptome 7-outcome balanced (n=56)	0.70	0.8678	Pre-specified (sensitivity)	No
-C5	C — stringency tiers	Transcriptome adipose leave-eGFR (n=109)	0.41	0.8678	Pre-specified (sensitivity)	No
-C6	C — stringency tiers	Methylome variance-matched SMR (n=256)	0.22	0.8678	Pre-specified (sensitivity)	No
-C7	C — stringency tiers	Methylome variance-matched MR-significant tier	0.07	0.77	Pre-specified (sensitivity)	No
-C8	C — stringency tiers	Metabolome leave-eGFR-out Bagheri	0.56	0.8678	Pre-specified (sensitivity)	No
+C4	C — stringency tiers	Transcriptome 7-outcome balanced (n=56)	0.70	0.868	Pre-specified (sensitivity)	No
+C5	C — stringency tiers	Transcriptome adipose leave-eGFR (n=109)	0.41	0.868	Pre-specified (sensitivity)	No
+C6	C — stringency tiers	Methylome variance-matched SMR (n=256)	0.0652174	0.359	Pre-specified (sensitivity)	No
+C7	C — stringency tiers	Methylome variance-matched MR-significant tier	0.0454773	0.359	Pre-specified (sensitivity)	No
+C8	C — stringency tiers	Metabolome leave-eGFR-out Bagheri	0.56	0.868	Pre-specified (sensitivity)	No
 C9	C — stringency tiers	Metabolome leave-eGFR-out BBS	0.98	0.98	Pre-specified (sensitivity)	No
-C10	C — stringency tiers	Metabolome weighted-median-robust Bagheri	0.38	0.8678	Pre-specified (sensitivity)	No
-C11	C — stringency tiers	Metabolome eGFR-balanced Bagheri	0.71	0.8678	Pre-specified (sensitivity)	No
+C10	C — stringency tiers	Metabolome weighted-median-robust Bagheri	0.38	0.868	Pre-specified (sensitivity)	No
+C11	C — stringency tiers	Metabolome eGFR-balanced Bagheri	0.71	0.868	Pre-specified (sensitivity)	No
 D1	D — methylome variance/enrichment	Promoter enrichment of nominated CpGs (OR≈1.31)	2×10⁻⁸	6×10⁻⁸	Post-hoc (confound characterization)	Yes
 D2	D — methylome variance/enrichment	Baseline-SD lower in nominated CpGs, Mann–Whitney (smallest of P=1.7×10⁻⁶ to 4×10⁻³)	1.7×10⁻⁶	2.55×10⁻⁶	Post-hoc (confound characterization)	Yes
 D3	D — methylome variance/enrichment	Within-island baseline variance, nominated vs comparison, Mann–Whitney	0.24	0.24	Post-hoc (confound characterization)	No

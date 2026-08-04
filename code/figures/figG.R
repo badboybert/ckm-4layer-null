@@ -11,6 +11,26 @@ BUMP <- theme(plot.title=element_text(size=10.5), axis.title=element_text(size=1
 
 ## a: nomination-stringency robustness (perm P across tiers x layer)
 st <- read.csv(file.path(H,"source_data/stringency_robustness.csv"))
+
+# The two METHYLATION rows are DERIVED, not read from the CSV above. That file is
+# hand-maintained with no generating engine (source_data/PROVENANCE.md says so), was last
+# touched 2026-06-21, and its methylome values 0.22 / 0.07 are the v1.0 numbers
+# (git 958f1dc: DIRECT-PLUS smr_primary 0.216, mr_sig 0.0675). The 2026-08-03 recompute moved
+# them to 0.0652 and 0.0455 -- and 0.0455 is INSIDE the 0-0.05 band this panel shades, so the
+# stale file was drawing both tiers clear of a threshold one of them does not clear.
+.ms <- read.delim(file.path(H, "source_data/methylation_contrast_summary.tsv"))
+.dp <- .ms[.ms$dataset == "DIRECT-PLUS", ]
+stopifnot(nrow(.dp) >= 2, all(c("smr_primary", "mr_sig") %in% .dp$tier))
+.npairs <- unique(.dp$n_pairs); stopifnot(length(.npairs) == 1L)
+st <- st[st$layer != "methylation", ]
+st <- rbind(st, data.frame(
+  layer = "methylation",
+  tier  = c(sprintf("variance-matched smr (n=%d)", .npairs), "variance-matched mr_sig"),
+  perm_p = c(.dp$matched_perm_p[.dp$tier == "smr_primary"],
+             .dp$matched_perm_p[.dp$tier == "mr_sig"])))
+# Every value this panel plots must exist in a generated source file, not just be plausible.
+stopifnot(all(st$perm_p[st$layer == "methylation"] %in% .ms$matched_perm_p))
+
 st$tier <- sub("wmed-robust", "weighted-median-robust", st$tier)
 st$tier <- sub("variance-matched smr", "variance-matched SMR", st$tier)
 st$tier <- sub("variance-matched mr_sig", "variance-matched MR", st$tier)
@@ -25,7 +45,10 @@ a <- ggplot(st, aes(perm_p, tier, colour=Layer)) +
   # threshold the shaded band marks, so it stays; the midpoint carries no meaning here.
   scale_x_continuous(limits=c(0,1), breaks=c(0.05,1), labels=c("0.05","1.00")) +
   labs(x="nominated-vs-comparison permutation P", y=NULL) +
-  theme_publication_ckm(legend_position="right") + BUMP +
+  theme_publication_ckm(legend_position="bottom") + BUMP +
+  # The 11 y-axis labels plus a RIGHT-hand legend left the 0-to-1 x-axis 11.5 mm wide on the
+  # printed page, so 0.045 vs the 0.05 threshold this panel exists to show was 0.8 px.
+  # Moving the legend under the panel returns roughly a third of the width to the axis.
   theme(legend.key.size=unit(8,"pt"), plot.margin=margin(14, 5.5, 5.5, 5.5))
 
 ## b: instrument strength + multi-signal

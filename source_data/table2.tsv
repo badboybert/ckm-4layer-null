@@ -7,8 +7,8 @@ Transcriptome	liver (diet+bariatric)	liver	25/1325	−0.053 [−0.264, +0.153]	0
 Metabolome	BBS (bariatric)	serum	255/300	+0.009 [−0.085, +0.102]	0.98	no preferential response
 Metabolome	Bagheri (bariatric)	plasma	164/165	−0.046 [−0.174, +0.083]	0.56	no preferential response
 Metabolome	DiRECT (diet)	serum	207/232	+0.070 [−0.032, +0.180]	0.074	no preferential response
-Methylome	Benton (RYGB)	adipose	1518/7590	−0.017 [−0.049, +0.015]	0.56	null (bounded)
-Methylome	DIRECT-PLUS (diet)	blood	1531/7650	+0.033 [+0.001, +0.065]	0.065	off-null (descriptive)
-Methylome	DRIFT2 (behavioral)	blood	1503/7513	−0.008 [−0.039, +0.023]	0.81	null (bounded)
-Methylome	Leipzig (bariatric)	blood	1530/7650	−0.016 [−0.045, +0.016]	0.63	null (bounded)
-Methylome	PREDIMED (diet)	blood	1639/8190	+0.002 [−0.029, +0.032]	0.63	null (bounded)
+Methylome	Benton (RYGB)	adipose	1518/7590	−0.008 [−0.040, +0.025]	0.57	null (bounded)
+Methylome	DIRECT-PLUS (diet)	blood	1531/7650	+0.031 [−0.003, +0.064]	0.065	null (bounded)
+Methylome	DRIFT2 (behavioral)	blood	1503/7513	−0.005 [−0.040, +0.028]	0.80	null (bounded)
+Methylome	Leipzig (bariatric)	blood	1530/7650	−0.009 [−0.044, +0.025]	0.63	null (bounded)
+Methylome	PREDIMED (diet)	blood	1639/8190	+0.007 [−0.026, +0.039]	0.63	null (bounded)

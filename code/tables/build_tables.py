@@ -108,8 +108,28 @@ for _, r in mag.iterrows():
                "Cliff's δ (95% CI)": MINUS(d), "Permutation P": pp_str,
                "Verdict": interp(r.layer, r.ci_lo, r.ci_hi, pp_str)})
 t2 = pd.DataFrame(t2)
-# the P of the one off-null cell, read back out of the table just built
-_OFFNULL_P = float(t2.loc[t2["Analysis"] == "DIRECT-PLUS (diet)", "Permutation P"].iloc[0])
+
+# The methylome δ is now the median over N independent variance-matched draws with a pooled
+# bootstrap interval (src/methylation/methylome_magnitude_draws.py), matching what the
+# permutation P already did. Read N out of the data rather than restating it.
+_nd = mag.loc[mag.layer == "methylation", "n_draws"].dropna().unique()
+assert len(_nd) == 1, f"methylome rows disagree on n_draws: {_nd}"
+_N_DRAWS = int(_nd[0])
+
+# The note must describe the verdict codes that are ACTUALLY IN the table. Propagating the
+# matched draw into the interval removed the only off-null cell, so the 'off-null (descriptive)'
+# definition is emitted only if some row still carries it -- and its P is read back out of the
+# built table, never retyped. A note defining a code the table does not use is how a stale
+# claim survives a regeneration.
+_offnull = t2[t2["Verdict"] == "off-null (descriptive)"]
+if len(_offnull):
+    _p = float(_offnull["Permutation P"].iloc[0])
+    _OFFNULL_NOTE = (" 'off-null (descriptive)' = feature-level CI excludes zero but the "
+                     f"label-permutation P is non-significant ({_p:.3f}), descriptive only.")
+else:
+    _OFFNULL_NOTE = ""
+assert ("off-null" in _OFFNULL_NOTE) == bool(len(_offnull)), \
+    "the verdict-code note and the table's verdict column disagree about 'off-null'"
 t2.to_csv(os.path.join(HERE, "table2.tsv"), sep="\t", index=False)
 
 # ---------------- TABLE 1 (curated; [c] = confirm vs source publication) ----------------
@@ -181,13 +201,13 @@ T2_NOTE = (
     "**Effect estimates.** Cliff's δ (nominated vs comparison response magnitude; 0 under the null) with "
     "bootstrap 95% CI and the label-permutation P, per analysis. N features (nom./comp.) = "
     "nominated/comparison features entering each contrast; for the methylome these are CpG counts "
-    "(participant pairs are in Table 1), and the permutation P is at the MR-significant tier to match the "
-    "displayed variance-matched δ.\n\n"
+    "(participant pairs are in Table 1), and both the displayed variance-matched δ and the permutation P "
+    "are at the SMR-primary tier. For the methylome, δ and its interval are the median and the pooled "
+    f"bootstrap interval over {_N_DRAWS} independent variance-matched draws, as the permutation P is.\n\n"
     "**Verdict codes.** 'no preferential response' = inconclusive, with no label-permutation evidence of "
     "preferential response (the smaller proteome and transcriptome analyses remain compatible with modest "
     "differences); 'null (bounded)' = feature-level interval excludes a rank advantage ≥ 0.10 (small-effect "
-    "threshold), dependence caveat applies; 'off-null (descriptive)' = feature-level CI excludes zero but the "
-    f"label-permutation P is non-significant ({_OFFNULL_P:.3f}), descriptive only. All verdicts are descriptive: "
+    f"threshold), dependence caveat applies.{_OFFNULL_NOTE} All verdicts are descriptive: "
     "feature-level intervals are anticonservative under feature dependence and are not formal "
     "equivalence/exclusion bounds.\n\n"
     "**Sensitivity and provenance.** Per-analysis sensitivity analyses (leave-eGFR-out, per-outcome-balanced, "
@@ -196,10 +216,10 @@ T2_NOTE = (
     "85; UniProt-collapsed = 78 for the dedicated permutation test), and the By-Band-Sleeve metabolome "
     "comparison is the robust-tested non-nominated set (n = 300). N and Cliff's δ are taken from the "
     "per-analysis magnitude file; the label-permutation P is taken from the frozen contrast file named for "
-    "that analysis in the table-generating script. Where an analysis was permuted at a different tier or "
-    "feature granularity from the displayed δ — the methylome rows are permuted at the MR-significant tier, "
-    "and the SomaScan proteome P is the UniProt-collapsed test — the P should be read as the significance "
-    "of that stated comparison rather than of the displayed effect size.")
+    "that analysis in the table-generating script. Where an analysis was permuted at a different "
+    "feature granularity from the displayed δ — the SomaScan proteome P is the UniProt-collapsed test — "
+    "the P should be read as the significance of that stated comparison rather than of the displayed "
+    "effect size.")
 
 TABLES_MD = ("# Main tables\n\n"
              f"## {T1_TITLE}\n\n{md_table(t1df)}\n\n{T1_NOTE}\n\n{abbrev_note(T1_ABBREV)}\n\n"

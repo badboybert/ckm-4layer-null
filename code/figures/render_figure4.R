@@ -9,7 +9,12 @@ ROOT <- "C:/Users/Bert/Downloads/CKM papers"
 source(file.path(ROOT, "paper 3.eas/analysis/tools/theme_publication_ckm.R"))
 H  <- file.path(ROOT, "weight-loss.omics/4-layers null"); SD <- file.path(H, "source_data"); OUT <- file.path(H, "figures")
 th <- function(...) theme_publication_ckm(...)
-NOM <- "#D55E00"; CMP <- "#999999"   # nominated (orange), comparison (grey) -- Okabe-Ito
+# nominated = #E69F00 (amber), matching figAB.R:9 and figG.R:49, which is what Figures 3
+# and 5 already draw. It was #D55E00 here -- but #D55E00 is the METHYLOME colour in every
+# layer palette (figFinal/figCDEF/render_figure2/the graphical abstract), so one colour
+# meant two things. #E69F00 became free when Figure 1a started reading the layer palette
+# instead of carrying its own amber methylome swatch.
+NOM <- "#E69F00"; CMP <- "#999999"   # nominated (amber), comparison (grey) -- Okabe-Ito
 
 ## (a) baseline-variance distribution: nominated lower-variance, two cohorts
 vd <- read.csv(file.path(SD, "variance_dist_sample.csv"))
