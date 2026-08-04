@@ -20,7 +20,7 @@ COMPLETED={"S2_nominated_features.tsv","S6b_proteome_instrument_balance.tsv",
 REPO_URL="https://github.com/badboybert/ckm-4layer-null"
 # REPO_TAG is asserted against MANUSCRIPT.md below but is NOT written into S9 -- see the
 # "code repository" row. The manuscript is the single place that names a version.
-REPO_TAG="v1.2.3"
+REPO_TAG="v1.2.4"
 CONCEPT_DOI="10.5281/zenodo.20965271"
 def w(df,name):
     if name in COMPLETED and os.path.exists(os.path.join(SUP,name)):
