@@ -95,7 +95,7 @@ def interp(layer, lo, hi, pp_str):
     if layer == "methylation":
         if lo > 0 or hi < 0:   # CI excludes 0 — the DIRECT-PLUS feature-level cell
             return "off-null (descriptive)"
-        return "null (bounded)"
+        return "no preferential response (upper CI < +0.10)"
     return "no preferential response"
 t2 = []
 for _, r in mag.iterrows():
@@ -206,8 +206,9 @@ T2_NOTE = (
     f"bootstrap interval over {_N_DRAWS} independent variance-matched draws, as the permutation P is.\n\n"
     "**Verdict codes.** 'no preferential response' = inconclusive, with no label-permutation evidence of "
     "preferential response (the smaller proteome and transcriptome analyses remain compatible with modest "
-    "differences); 'null (bounded)' = feature-level interval excludes a rank advantage ≥ 0.10 (small-effect "
-    f"threshold), dependence caveat applies.{_OFFNULL_NOTE} All verdicts are descriptive: "
+    "differences); 'no preferential response (upper CI < +0.10)' = the feature-level interval excludes a rank advantage of 0.10 (small-effect "
+    f"threshold), dependence caveat applies. The upper-CI wording is descriptive orientation, "
+    "not a formal equivalence test.{_OFFNULL_NOTE} All verdicts are descriptive: "
     "feature-level intervals are anticonservative under feature dependence and are not formal "
     "equivalence/exclusion bounds.\n\n"
     "**Sensitivity and provenance.** Per-analysis sensitivity analyses (leave-eGFR-out, per-outcome-balanced, "

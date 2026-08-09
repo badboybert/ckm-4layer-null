@@ -37,8 +37,15 @@ mag <- read.csv(file.path(SD, "magnitude_effects.csv"))
 mag$Layer <- factor(LM[mag$layer], levels=names(LAY))
 mag <- mag[order(mag$Layer, mag$cliffs_delta),]
 mag$row <- paste0(mag$label, "  (n=", mag$n_causal, ")")
-pooled <- data.frame(row="POOLED (random-effects, 13)", Layer=NA,
-                     cliffs_delta=-0.0028, ci_lo=-0.0160, ci_hi=0.0105, n_causal=NA)
+# READ, never typed. These were hardcoded at the pre-fix values and survived a re-render of
+# this very script -- regenerating a figure cannot move a literal, so panel a went on printing
+# the retired pooled estimate while every other surface carried the new one.
+.pool <- read.delim(file.path(SD, "pooled_delta.tsv"))
+stopifnot(nrow(.pool) == 1L, .pool$k == nrow(mag))
+.mn <- function(x) sub("-", "−", sprintf("%+.3f", x))
+pooled <- data.frame(row=sprintf("POOLED (random-effects, %d)", .pool$k), Layer=NA,
+                     cliffs_delta=.pool$pooled_delta, ci_lo=.pool$ci_lo,
+                     ci_hi=.pool$ci_hi, n_causal=NA)
 mag2 <- rbind(mag[,c("row","Layer","cliffs_delta","ci_lo","ci_hi","n_causal")], pooled)
 mag2$row <- factor(mag2$row, levels=rev(mag2$row))
 
@@ -52,7 +59,10 @@ pa <- ggplot(mag2, aes(cliffs_delta, row, colour=Layer)) +
   # At y=4.6 it covered the Leipzig (bariatric) row completely -- point estimate and CI
   # both invisible -- and clipped DRIFT2, so a panel captioned "all 13 analyses" showed 12.
   scale_y_discrete(expand=expansion(add=c(1.35, 0.6))) +
-  annotate("label", x=-0.30, y=0.35, label="Pooled δ = −0.003\n[−0.016, +0.010]; I² = 0%",
+  annotate("label", x=-0.30, y=0.35,
+           label=sprintf("Pooled δ = %s\n[%s, %s]; I² = %.0f%%",
+                         .mn(.pool$pooled_delta), .mn(.pool$ci_lo), .mn(.pool$ci_hi),
+                         .pool$I2_pct),
            hjust=0, vjust=0.5, size=2.5, fill="white", colour="grey20",
            label.size=0.3, label.r=unit(1.5,"pt"), lineheight=0.9) +
   scale_colour_manual(values=LAY, name="Layer", na.value="black", breaks=names(LAY), limits=names(LAY)) +
